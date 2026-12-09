@@ -1,0 +1,132 @@
+# Kawka's Rules
+
+A Claude Code plugin with one person's standing rules for working with Claude — in every project, on every computer.
+Each rule is a small skill that Claude loads by itself when it fits the work; one slash command shows the task plan on
+demand. No servers, no scripts, no network access: just instructions (and one local log file, see below).
+
+## What's inside
+
+| Rule (skill) | When Claude uses it | What it does |
+|---|---|---|
+| `task-routing` | before planning a multi-step request, before starting any subagent and after each one finishes | Splits the work into tasks, rates each task's complexity Z0–Z5 and gives it the cheapest executor that will get it right (itself, a resumed agent or a new agent, with a model and effort level); steps down when usage limits run high; logs what every agent used. |
+| `plain-language` | before every message to the user | Replies in the user's language, short and simple, for a non-developer; honest about what was and wasn't checked. |
+| `ask-before-spending` | before paid generations/APIs, downloads, installs, purchases | Quotes the cost (credits, size, source) and waits for a clear yes; prefers free options. |
+| `facts-with-sources` | before writing or checking factual content | Every claim gets a source the user can open (two for the key ones); disputed claims are marked or cut; media licences are recorded. |
+
+| Command | What it does |
+|---|---|
+| `/task-plan [request]` | Shows how the request splits into tasks, each task's complexity and the model/effort it would get, and the current usage level — without starting any work. |
+| `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / yellow / red), when they reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
+| `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes, plus 1–3 concrete suggestions for moving the thresholds. Read-only. |
+
+## How task routing works
+
+1. **Split** the request into tasks, each with one checkable result. Independent tasks may run in parallel (each with
+   its own files); dependent ones run in order.
+2. **Rate** each task's complexity — how much must be read, how uncertain the solution is, what a mistake costs,
+   whether judgement is needed, how many steps:
+
+   | Complexity | Example | Executor | Model / effort |
+   |---|---|---|---|
+   | Z0 trivial | change one value in a file already open in the conversation | Claude itself | — |
+   | Z1 mechanical | renames, conversions, run the tests and report | agent | Haiku low (Sonnet low if code must be read) |
+   | Z2 simple | gather facts on the web, a small script, a checklist review | agent | Sonnet medium |
+   | Z3 medium | a feature across a few files with a clear spec, a refactor | agent | Opus medium |
+   | Z4 hard | a large new system, a bug with an unknown cause, design or artistic review | agent | Opus high |
+   | Z5 hardest | a task Opus high already failed once | agent | Fable high |
+
+   A fix in code that an agent built goes back to **that agent** (it already knows the code). A task that proves harder
+   than rated moves up **one** level. Never `max`/`xhigh` unless asked; skills that name a model for a step win.
+3. **Adjust for usage** (Claude desktop app, which can read the plan limits): above 50 % of the 5-hour limit or 60 % of
+   the week, every task goes one level cheaper; above 80 % / 85 %, only small tasks run without asking; a long
+   conversation (> 50 % of the context window) hands multi-step work to fresh agents, and above 85 % Claude suggests a
+   new session.
+
+Why: a fresh agent can't see the conversation and must re-read the code, so tiny edits are cheapest done in place;
+large builds deserve a strong model, but "max" effort and the top model are rarely needed and burn the limits fastest.
+
+## Usage log
+The table above is a first guess. To check it against reality, Claude appends one line to
+`~/.claude/kawkas-rules/usage-log.csv` after every subagent run (on Windows: `%USERPROFILE%\.claude\kawkas-rules\`):
+
+```
+date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outcome
+2026-12-09 14:35,my-shop,contact form tests,Z2,1,sonnet,medium,41200,23,185,fixes
+2026-12-09 14:41,my-shop,contact form tests,Z2,2,sonnet,medium,9800,6,52,accepted
+```
+
+`outcome` is `accepted`, `fixes` (sent back or repaired) or `failed`; `round` counts the fix runs of one task. Only
+the project folder's name is stored, never its path or any file content. Run `/usage-report` (optionally
+`/usage-report 30` for the last 30 days, or `/usage-report my-shop`) to see, per level, the average cost and the fix
+rate, with suggestions such as "Z2 on Sonnet medium needed fixes 40 % of the time: consider Opus medium". You then edit
+the thresholds in `skills/task-routing/SKILL.md` yourself; nothing changes automatically. Delete the CSV to start over.
+
+How it is written: Claude appends the line with its own shell (PowerShell on Windows, bash/zsh on macOS and Linux), so
+it works in the terminal and in the desktop app with nothing extra to install. Claude Code may ask permission the first
+time; choose "always allow" for that command. The log relies on Claude following the rule, so an occasional run may be
+missing — fine for averages. (A desktop-app hook could record tokens automatically, but it would not know the
+complexity rating or whether the result was accepted, and it would not run in the terminal.)
+
+## Tests
+`plugins/kawkas-rules/evals/` holds six automated cases for `claude plugin eval`: each rule must load when its kind of
+request comes in (a multi-step plan, a non-developer's question in Polish, a 4 GB download and an install, facts for a
+history video), task-routing must NOT load for a one-line question, and `/usage-report` must not invent numbers when
+there is no log. Run them from the plugin folder:
+```
+claude plugin eval . --no-publish
+```
+Each case runs twice with the plugin and twice without it (to show the difference) and costs a few cents of usage;
+the whole suite takes about two minutes. Results go to `evals/results/` (not shipped). Last run (1.5.0): all six
+cases pass with the plugin; without it the four rule cases score 0.
+
+## Install
+
+1. Install Claude Code (claude.com/download, or `irm https://claude.ai/install.ps1 | iex` on Windows,
+   `curl -fsSL https://claude.ai/install.sh | bash` on macOS/Linux) and sign in.
+2. Run:
+   ```
+   claude plugin marketplace add kawkajakub/kawkas-rules
+   claude plugin install kawkas-rules@kawkas-rules
+   ```
+3. Start a new Claude Code session. Try `/task-plan build a contact form with tests`.
+
+Updates: `claude plugin marketplace update kawkas-rules` fetches the latest version from GitHub (or turn on automatic
+updates for this marketplace in `/plugin`).
+
+Without GitHub access: download the repository as a ZIP, unzip it to a permanent place (e.g. `C:\claude\kawkas-rules`
+or `~/claude/kawkas-rules` — Claude reads the plugin from there, don't delete it) and run
+`claude plugin marketplace add <that folder>` instead of the first command.
+
+To use your own rules, edit the skills in `plugins/kawkas-rules/skills/` (each is plain Markdown) or add a new folder
+with a `SKILL.md`.
+
+## Roadmap
+- [x] Rules as skills: task-routing, plain-language, ask-before-spending, facts-with-sources
+- [x] `/task-plan` command
+- [x] `/limits` command: usage level and time to reset in one line
+- [x] Usage log: what each agent used vs. its complexity rating, to tune the thresholds (`/usage-report`)
+- [x] Automated tests (`claude plugin eval`) that the rules load when they should
+- [x] Plugin icon (a jackdaw — "kawka" in Polish; drawn by `make_icon.py`, option A)
+- [x] GitHub repository: install and update with one command
+
+## Version history
+- 1.5.1 — published on GitHub (`kawkajakub/kawkas-rules`); install from GitHub; MIT licence file.
+- 1.5.0 — automated tests (`evals/`, six cases) and the plugin icon.
+- 1.4.0 — usage log (`~/.claude/kawkas-rules/usage-log.csv`) and `/usage-report` command.
+- 1.3.0 — `/limits` command.
+- 1.2.0 — rules plain-language, ask-before-spending, facts-with-sources; `/task-plan` command.
+- 1.1.0 — renamed to Kawka's Rules.
+- 1.0.0 — task-routing.
+
+---
+
+### Po polsku, w skrócie
+Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności, prosty język,
+pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
+startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/żółty/czerwony). Po każdym agencie
+Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy
+trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Sześć testów
+automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
+Ikona: kawka. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
+`claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`.
+License: MIT.

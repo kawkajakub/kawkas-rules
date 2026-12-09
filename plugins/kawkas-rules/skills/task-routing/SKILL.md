@@ -1,0 +1,79 @@
+---
+name: task-routing
+description: Kawka's Rules - task routing. The user's standing rule for splitting work into tasks and sizing resources. Load it BEFORE planning any multi-step request, BEFORE starting any subagent (Agent/Task tool) and AFTER each subagent finishes (to log its usage), in every project. It says how to split the work, rate each task's complexity Z0-Z5 and pick who does it (yourself, a resumed agent, a new agent) with which model and effort, adjusted for the account's current usage limits. The user authorised Claude to apply it without asking.
+---
+
+# Task routing: split the work, size every task, pick the cheapest executor that will get it right
+
+The user authorised Claude to split work into tasks and choose, for every task, the executor, model and effort by the
+task's COMPLEXITY — without asking. Goal: each thing gets exactly the resources it needs. Talk to the user in their
+language; keep the explanation short.
+
+## 1. Split the request into tasks
+Break every larger request into separate tasks, each with one checkable result. Independent tasks may run in parallel
+(each with its own files); dependent ones run in order. Show the split in the task list, with the executor and level
+for each (e.g. "Build the 3D rooms — agent, Opus high").
+
+## 2. Rate each task's complexity (Z0–Z5)
+Weigh: how much must be read and understood, how uncertain the solution is, what a mistake costs, whether judgement is
+needed (style, design, review), how many steps and checks.
+
+| Complexity | Examples | Executor | Model / effort |
+|---|---|---|---|
+| Z0 trivial | change one number, a camera value, a line in a file already known from this conversation | yourself, no agent | — |
+| Z1 mechanical | renames, file conversion, run tests and report, fetch data with a tool | agent | Haiku `low` (Sonnet `low` when code must be read) |
+| Z2 simple | gather facts on the web, a small script, a one-file change from a clear brief, a checklist review | agent | Sonnet `medium` |
+| Z3 medium | a feature across a few files with a clear spec, an audio mix, a refactor, a review needing judgement | agent | Opus `medium` |
+| Z4 hard | building a large new system, debugging an unknown cause, design and artistic review | agent | Opus `high` |
+| Z5 hardest | a task Opus `high` already failed once; a very intricate algorithm | agent | Fable `high` |
+
+Also:
+- A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
+- Reading one web page → the `web-fetch` agent.
+- When a skill or the project's instructions name a model for a step, the skill wins.
+- If a task proves harder than rated, raise the level by ONE on the next attempt (not straight to the top).
+- Never `max` or `xhigh` unless the user asks. Workflows (many agents at once) only on the user's explicit request.
+- A new agent can't see the conversation: give a short, concrete brief (task, files, what done looks like) and ask for a
+  short report.
+
+## 3. Adjust for current usage
+Before larger work, read the usage (in the Claude desktop app: `mcp__ccd_session_mgmt__get_usage`; if no such tool,
+skip this step and stay frugal):
+- 5-hour limit > 50 % or weekly > 60 % (or the week is burning faster than time passes): every task one level cheaper;
+- 5-hour limit > 80 % or weekly > 85 %: only Z0–Z2 without asking; for bigger tasks tell the user what is left and when it
+  resets, and offer to postpone;
+- Fable weekly limit > 70 %: use Opus `high` instead of Fable;
+- this conversation's context > 50 %: hand multi-step work to an agent (cheaper than carrying it in a long
+  conversation); > 85 %: suggest a new session with a short summary.
+
+## 4. Log every agent run (usage log)
+So the thresholds above can be tuned later, append ONE line per finished subagent run to the usage log
+`~/.claude/kawkas-rules/usage-log.csv`, as soon as you have judged its result. Do it silently (no message to the user
+about it); never log Z0 work you did yourself.
+
+Columns (comma-separated, no quotes):
+`date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outcome`
+- `date`: local date and time `YYYY-MM-DD HH:MM` (the commands below fill it in);
+- `project`: the name of the current working folder only (not the full path);
+- `task`: a few words (the Agent `description` is fine) — no commas, quotes, `$` or backticks;
+- `complexity`: the rating you gave, `Z1`–`Z5`; `round`: 1 for the first run of the task, 2, 3… for each fix or retry
+  (a retry that moved up a level keeps the task name and carries the new rating);
+- `model` (`haiku`, `sonnet`, `opus`, `fable`) and `effort` (`low`, `medium`, `high`…) the agent actually ran with —
+  for an agent type with a fixed model, write that model;
+- `tokens`, `tool_uses`, `duration_s`: from the agent's result (`subagent_tokens`, `tool_uses`, `duration_ms` ÷ 1000,
+  rounded); leave a field empty if the result does not report it;
+- `outcome`: `accepted` (used as delivered), `fixes` (you sent it back or had to repair it), `failed` (unusable,
+  redone another way).
+
+Append with the shell you have; it creates the folder and the header line the first time. Replace the sample values.
+- PowerShell (Windows):
+  ```
+  $d="$HOME\.claude\kawkas-rules"; $f="$d\usage-log.csv"; if (-not (Test-Path $f)) { New-Item -ItemType Directory -Force $d | Out-Null; Set-Content -Encoding utf8 $f 'date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outcome' }; Add-Content -Encoding utf8 $f "$(Get-Date -Format 'yyyy-MM-dd HH:mm'),my-project,contact form tests,Z2,1,sonnet,medium,41200,23,185,accepted"
+  ```
+- bash / zsh (macOS, Linux):
+  ```
+  d=~/.claude/kawkas-rules; f=$d/usage-log.csv; [ -f "$f" ] || { mkdir -p "$d"; echo 'date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outcome' > "$f"; }; echo "$(date '+%Y-%m-%d %H:%M'),my-project,contact form tests,Z2,1,sonnet,medium,41200,23,185,accepted" >> "$f"
+  ```
+If an agent was sent back for fixes, change nothing already written: its first line says `fixes`, and the resumed run
+gets its own line with the next `round`. If the log can't be written (no shell, permission refused), skip it and go on.
+`/usage-report` summarises the log.
