@@ -104,15 +104,42 @@ const SPRITE = [
   '....k.k.....',
   '...kk.kk....',
 ]
-const PIX: Record<string, string> = { k: INK, g: '#80848E', w: '#ECF0F5', y: YELLOW }
-const jackdaw = (x: number, y: number, size: number): string => {
+const PIX: Record<string, string> = { k: INK, g: '#80848E', w: '#ECF0F5', y: '#F08A2B' }
+// The leg rows of the sprite; the left leg is columns 0-4, the right one 5-11.
+const LEG_ROW = 9
+const LEG_SPLIT = 5
+
+// The jackdaw on its yellow tile. While work is in progress (`isMoving`) it hops in place, steps right, turns and
+// steps left, with its legs taking turns: whole pixels only (steps(1)), like the little Claude crab in other bands.
+const jackdaw = (x: number, y: number, size: number, isMoving: boolean): string => {
   const c = size / 12
-  const px: string[] = [`<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${YELLOW}"/>`]
+  const body: string[] = []
+  const legA: string[] = []
+  const legB: string[] = []
   SPRITE.forEach((row, r) => [...row].forEach((ch, i) => {
-    if (PIX[ch] && !(ch === 'y' && false)) px.push(`<rect x="${x + i * c}" y="${y + r * c}" width="${c}" height="${c}" fill="${ch === 'y' ? '#F08A2B' : PIX[ch]}"/>`)
+    const fill = PIX[ch]
+    if (!fill) return
+    const px = `<rect x="${x + i * c}" y="${y + r * c}" width="${c}" height="${c}" fill="${fill}"/>`
+    if (r < LEG_ROW) body.push(px)
+    else (i < LEG_SPLIT ? legA : legB).push(px)
   }))
-  return `<g shape-rendering="crispEdges">${px.join('')}</g>`
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${YELLOW}"/>
+<g shape-rendering="crispEdges" class="kw${isMoving ? ' run' : ''}"><g class="bd">${body.join('')}<g class="la">${legA.join('')}</g><g class="lb">${legB.join('')}</g></g></g>`
 }
+
+// Pure CSS, run by the compositor: no redraws needed. One cell is 2 px on the 24 px tile.
+const JACKDAW_CSS = `.kw .bd,.kw .la,.kw .lb{transform-box:fill-box;transform-origin:50% 100%}
+.kw.run .bd{animation:kw-walk 2.4s steps(1) infinite}
+.kw.run .la{animation:kw-step .4s steps(1) infinite}
+.kw.run .lb{animation:kw-step .4s steps(1) infinite -.2s}
+@keyframes kw-walk{
+0%{transform:translate(0,0)}8%{transform:translate(0,-2px)}16%{transform:translate(0,0)}
+25%{transform:translate(2px,0)}33%{transform:translate(2px,-2px)}41%{transform:translate(2px,0)}
+50%{transform:translate(2px,0) scaleX(-1)}58%{transform:translate(0,0) scaleX(-1)}
+66%{transform:translate(-2px,0) scaleX(-1)}75%{transform:translate(-2px,-2px) scaleX(-1)}83%{transform:translate(-2px,0) scaleX(-1)}
+91%{transform:translate(0,0)}}
+@keyframes kw-step{50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion: reduce){.kw.run .bd,.kw.run .la,.kw.run .lb{animation:none}}`
 
 // Deterministic noise so the dither does not shimmer between redraws.
 const noise = (x: number, y: number): number => {
@@ -152,8 +179,9 @@ const rowSvg = (p: Plan, W: number): string => {
 @media (prefers-color-scheme: dark){.t{fill:#ececec}.m{fill:#9a9a9a}.k{fill:#34332f}}
 .live{animation:p 1.4s steps(2) infinite}@keyframes p{50%{opacity:.25}}
 @media (prefers-reduced-motion: reduce){.live{animation:none}}
+${JACKDAW_CSS}
 </style>
-${jackdaw(0, 0, ICON)}
+${jackdaw(0, 0, ICON, !p.isFinished && (p.total > 0 || p.running > 0))}
 ${p.running > 0 && !p.isFinished ? `<rect class="live" x="${ICON - 4}" y="1" width="4" height="4" fill="${DONE}"/>` : ''}
 <text class="t" x="${ICON + 8}" y="${H / 2 + 4.5}" font-family="${FONT}" font-size="13" font-weight="600">${xml(title)}</text>
 <g transform="translate(${barX},${y0})" shape-rendering="crispEdges">

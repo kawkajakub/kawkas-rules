@@ -21,8 +21,9 @@ demand. No servers and no network access: instructions, one local log file and a
 | `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / yellow / red), when they reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
 | `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes, plus 1–3 concrete suggestions for moving the thresholds. Read-only. |
 
-**Progress band.** When Claude splits a request into two or more tasks, a row appears above the prompt: the jackdaw
-icon, the job's title, a progress bar and "done/total · Z-level of the current task" (e.g. `2/5 · Z3`); a green dot
+**Progress band.** When Claude splits a request into two or more tasks, a row appears above the prompt: a pixel-art
+jackdaw that hops and steps left and right while the work is in progress (and stands still once it is done), the
+job's title, a pixel progress bar and "done/total · Z-level of the current task" (e.g. `2/5 · Z3`); a green dot
 pulses on the icon while a subagent is at work, and ✕ hides the row. Claude feeds it through the plugin's `progress`
 tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as a graphic, the terminal as a text bar.
 
@@ -122,6 +123,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.7.1 — progress band: the jackdaw hops and steps left and right while work is in progress.
 - 1.7.0 — task-routing: saving tokens in the main conversation (new session after a batch, text before screenshots, big browser checks to an agent, short briefs, review never cut).
 - 1.6.0 — progress band above the prompt with the jackdaw icon (`progress` tool, hooks module).
 - 1.5.3 — task-routing: an agent that FAILED is not resumed; the retry goes to a new agent one level higher with its findings.
@@ -145,6 +147,6 @@ trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które pr
 automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
 Oszczędzanie tokenów: po zakończonej partii pracy w długiej rozmowie Claude proponuje nową sesję, strony sprawdza najpierw
 jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
-(np. `2/5 · Z3`). Instalacja na nowym komputerze: zainstaluj Claude Code, potem
+(np. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
 `claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`.
 License: MIT.
