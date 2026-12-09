@@ -1,3 +1,5 @@
+<p align="center"><img src="plugins/kawkas-rules/.claude-plugin/icon.png" width="160" alt="Kawka's Rules icon: a jackdaw"></p>
+
 # Kawka's Rules
 
 A Claude Code plugin with one person's standing rules for working with Claude — in every project, on every computer.
@@ -110,6 +112,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.5.2 — icon at the top of the README.
 - 1.5.1 — published on GitHub (`kawkajakub/kawkas-rules`); install from GitHub; MIT licence file.
 - 1.5.0 — automated tests (`evals/`, six cases) and the plugin icon.
 - 1.4.0 — usage log (`~/.claude/kawkas-rules/usage-log.csv`) and `/usage-report` command.

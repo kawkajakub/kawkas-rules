@@ -1,6 +1,6 @@
 {
   "name": "kawkas-rules",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Kawka's Rules for Claude Code. Task routing by complexity (Z0-Z5) and usage, plain language, ask before spending, facts with sources, a usage log, and the /task-plan, /limits and /usage-report commands.",
   "author": { "name": "Kawka" },
   "license": "MIT"
