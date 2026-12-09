@@ -14,6 +14,11 @@ Break every larger request into separate tasks, each with one checkable result. 
 (each with its own files); dependent ones run in order. Show the split in the task list, with the executor and level
 for each (e.g. "Build the 3D rooms — agent, Opus high").
 
+Progress band: if the tool `mcp__kawkas-rules__progress` is available and the request has 2 or more tasks, report the
+plan to it right after the split (`title` = a few words in the user's language, `tasks` = each task's title and level
+Z0–Z5), call it again with `done` each time a task is finished and accepted, and once with `finished: true` at the end.
+It draws the progress bar with the jackdaw above the prompt; it never replaces the task list.
+
 ## 2. Rate each task's complexity (Z0–Z5)
 Weigh: how much must be read and understood, how uncertain the solution is, what a mistake costs, whether judgement is
 needed (style, design, review), how many steps and checks.

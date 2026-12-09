@@ -4,7 +4,7 @@
 
 A Claude Code plugin with one person's standing rules for working with Claude — in every project, on every computer.
 Each rule is a small skill that Claude loads by itself when it fits the work; one slash command shows the task plan on
-demand. No servers, no scripts, no network access: just instructions (and one local log file, see below).
+demand. No servers and no network access: instructions, one local log file and a small progress band (see below).
 
 ## What's inside
 
@@ -20,6 +20,11 @@ demand. No servers, no scripts, no network access: just instructions (and one lo
 | `/task-plan [request]` | Shows how the request splits into tasks, each task's complexity and the model/effort it would get, and the current usage level — without starting any work. |
 | `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / yellow / red), when they reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
 | `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes, plus 1–3 concrete suggestions for moving the thresholds. Read-only. |
+
+**Progress band.** When Claude splits a request into two or more tasks, a row appears above the prompt: the jackdaw
+icon, the job's title, a progress bar and "done/total · Z-level of the current task" (e.g. `2/5 · Z3`); a green dot
+pulses on the icon while a subagent is at work, and ✕ hides the row. Claude feeds it through the plugin's `progress`
+tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as a graphic, the terminal as a text bar.
 
 ## How task routing works
 
@@ -112,6 +117,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.6.0 — progress band above the prompt with the jackdaw icon (`progress` tool, hooks module).
 - 1.5.3 — task-routing: an agent that FAILED is not resumed; the retry goes to a new agent one level higher with its findings.
 - 1.5.2 — icon at the top of the README.
 - 1.5.1 — published on GitHub (`kawkajakub/kawkas-rules`); install from GitHub; MIT licence file.
@@ -131,6 +137,7 @@ startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy
 trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Sześć testów
 automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
-Ikona: kawka. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
+Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
+(np. `2/5 · Z3`). Instalacja na nowym komputerze: zainstaluj Claude Code, potem
 `claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`.
 License: MIT.
