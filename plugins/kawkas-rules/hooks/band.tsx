@@ -109,22 +109,33 @@ const PIX: Record<string, string> = { k: INK, g: '#80848E', w: '#ECF0F5', y: '#F
 const LEG_ROW = 9
 const LEG_SPLIT = 5
 
-// The jackdaw on its yellow tile. While work is in progress (`isMoving`) it hops in place, steps right, turns and
-// steps left, with its legs taking turns: whole pixels only (steps(1)), like the little Claude crab in other bands.
-const jackdaw = (x: number, y: number, size: number, isMoving: boolean): string => {
+// The beak's rows of the sprite: the upper mandible, then the lower one.
+const BEAK_UP_ROW = 3
+const BEAK_LOW_ROW = 4
+
+type Pose = 'run' | 'end' | 'still'
+
+// The jackdaw on its yellow tile. While work is in progress (`run`) it hops in place, steps right, turns and steps
+// left, with its legs taking turns; when the job is finished (`end`) it pops forward once and opens its beak three
+// times, like the bird of a cuckoo clock, then stands still. Whole pixels only (steps(1)), like the Claude crab.
+const jackdaw = (x: number, y: number, size: number, pose: Pose): string => {
   const c = size / 12
   const body: string[] = []
   const legA: string[] = []
   const legB: string[] = []
+  const beakUp: string[] = []
+  const beakLow: string[] = []
   SPRITE.forEach((row, r) => [...row].forEach((ch, i) => {
     const fill = PIX[ch]
     if (!fill) return
     const px = `<rect x="${x + i * c}" y="${y + r * c}" width="${c}" height="${c}" fill="${fill}"/>`
-    if (r < LEG_ROW) body.push(px)
+    if (ch === 'y') (r === BEAK_UP_ROW ? beakUp : r === BEAK_LOW_ROW ? beakLow : body).push(px)
+    else if (r < LEG_ROW) body.push(px)
     else (i < LEG_SPLIT ? legA : legB).push(px)
   }))
+  const cls = pose === 'still' ? '' : ` ${pose}`
   return `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${YELLOW}"/>
-<g shape-rendering="crispEdges" class="kw${isMoving ? ' run' : ''}"><g class="bd">${body.join('')}<g class="la">${legA.join('')}</g><g class="lb">${legB.join('')}</g></g></g>`
+<g shape-rendering="crispEdges" class="kw${cls}"><g class="bd">${body.join('')}<g class="bu">${beakUp.join('')}</g><g class="bl">${beakLow.join('')}</g><g class="la">${legA.join('')}</g><g class="lb">${legB.join('')}</g></g></g>`
 }
 
 // Pure CSS, run by the compositor: no redraws needed. One cell is 2 px on the 24 px tile.
@@ -139,7 +150,13 @@ const JACKDAW_CSS = `.kw .bd,.kw .la,.kw .lb{transform-box:fill-box;transform-or
 66%{transform:translate(-2px,0) scaleX(-1)}75%{transform:translate(-2px,-2px) scaleX(-1)}83%{transform:translate(-2px,0) scaleX(-1)}
 91%{transform:translate(0,0)}}
 @keyframes kw-step{50%{transform:translateY(-2px)}}
-@media (prefers-reduced-motion: reduce){.kw.run .bd,.kw.run .la,.kw.run .lb{animation:none}}`
+.kw.end .bd{animation:kw-pop 2.6s steps(1) 1}
+.kw.end .bu{animation:kw-beak-up 2.6s steps(1) 1}
+.kw.end .bl{animation:kw-beak-low 2.6s steps(1) 1}
+@keyframes kw-pop{0%{transform:translate(0,0)}8%{transform:translate(2px,-2px)}14%{transform:translate(2px,0)}88%{transform:translate(0,0)}}
+@keyframes kw-beak-up{0%,18%{transform:translateY(0)}20%{transform:translateY(-2px)}34%{transform:translateY(0)}42%{transform:translateY(-2px)}56%{transform:translateY(0)}64%{transform:translateY(-2px)}78%{transform:translateY(0)}}
+@keyframes kw-beak-low{0%,18%{transform:translateY(0)}20%{transform:translateY(2px)}34%{transform:translateY(0)}42%{transform:translateY(2px)}56%{transform:translateY(0)}64%{transform:translateY(2px)}78%{transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.kw .bd,.kw .la,.kw .lb,.kw .bu,.kw .bl{animation:none!important}}`
 
 // Deterministic noise so the dither does not shimmer between redraws.
 const noise = (x: number, y: number): number => {
@@ -181,7 +198,7 @@ const rowSvg = (p: Plan, W: number): string => {
 @media (prefers-reduced-motion: reduce){.live{animation:none}}
 ${JACKDAW_CSS}
 </style>
-${jackdaw(0, 0, ICON, !p.isFinished && (p.total > 0 || p.running > 0))}
+${jackdaw(0, 0, ICON, p.isFinished ? 'end' : p.total > 0 || p.running > 0 ? 'run' : 'still')}
 ${p.running > 0 && !p.isFinished ? `<rect class="live" x="${ICON - 4}" y="1" width="4" height="4" fill="${DONE}"/>` : ''}
 <text class="t" x="${ICON + 8}" y="${H / 2 + 4.5}" font-family="${FONT}" font-size="13" font-weight="600">${xml(title)}</text>
 <g transform="translate(${barX},${y0})" shape-rendering="crispEdges">
