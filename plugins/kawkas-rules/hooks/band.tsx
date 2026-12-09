@@ -227,8 +227,8 @@ export const register: Register = (on) => {
 
   // Our row goes to the top of the band, above other plugins' rows (usage / credits).
   on('ui.render', { component: 'AbovePromptList' }, async ($, e, next) => {
-    const rows = [...e.rows].sort((a, b) => Number(b.plugin === 'kawkas-rules') - Number(a.plugin === 'kawkas-rules'))
-    return next({ ...e, rows })
+    const rows = [...e.props.rows].sort((a, b) => Number(b.plugin === 'kawkas-rules') - Number(a.plugin === 'kawkas-rules'))
+    return next({ ...e, props: { ...e.props, rows } })
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
