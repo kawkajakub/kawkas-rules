@@ -29,6 +29,8 @@ needed (style, design, review), how many steps and checks.
 
 Also:
 - A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
+  Exception: when that agent FAILED at the task (could not find or fix it), do not resume it — start a new agent one
+  level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.
 - Reading one web page → the `web-fetch` agent.
 - When a skill or the project's instructions name a model for a step, the skill wins.
 - If a task proves harder than rated, raise the level by ONE on the next attempt (not straight to the top).

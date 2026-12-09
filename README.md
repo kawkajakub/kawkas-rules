@@ -112,6 +112,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.5.3 — task-routing: an agent that FAILED is not resumed; the retry goes to a new agent one level higher with its findings.
 - 1.5.2 — icon at the top of the README.
 - 1.5.1 — published on GitHub (`kawkajakub/kawkas-rules`); install from GitHub; MIT licence file.
 - 1.5.0 — automated tests (`evals/`, six cases) and the plugin icon.
