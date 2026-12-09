@@ -48,6 +48,11 @@ tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as
    the week, every task goes one level cheaper; above 80 % / 85 %, only small tasks run without asking; a long
    conversation (> 50 % of the context window) hands multi-step work to fresh agents, and above 85 % Claude suggests a
    new session.
+4. **Save tokens in the main conversation**: agents do the work, the main conversation splits, reviews and reports.
+   After a finished batch in a long conversation (about 200k tokens) Claude writes a hand-over note and suggests a new
+   session; pages are checked as text first and screenshots only where the look matters; big browser checks (8+ screens)
+   go to a Sonnet agent with a checklist; agent briefs point at exact files and lines. The review of every agent's diff,
+   tests and result is never cut.
 
 Why: a fresh agent can't see the conversation and must re-read the code, so tiny edits are cheapest done in place;
 large builds deserve a strong model, but "max" effort and the top model are rarely needed and burn the limits fastest.
@@ -117,6 +122,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.7.0 — task-routing: saving tokens in the main conversation (new session after a batch, text before screenshots, big browser checks to an agent, short briefs, review never cut).
 - 1.6.0 — progress band above the prompt with the jackdaw icon (`progress` tool, hooks module).
 - 1.5.3 — task-routing: an agent that FAILED is not resumed; the retry goes to a new agent one level higher with its findings.
 - 1.5.2 — icon at the top of the README.
@@ -137,7 +143,8 @@ startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy
 trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Sześć testów
 automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
-Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
+Oszczędzanie tokenów: po zakończonej partii pracy w długiej rozmowie Claude proponuje nową sesję, strony sprawdza najpierw
+jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
 (np. `2/5 · Z3`). Instalacja na nowym komputerze: zainstaluj Claude Code, potem
 `claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`.
 License: MIT.

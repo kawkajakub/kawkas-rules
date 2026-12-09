@@ -53,7 +53,26 @@ skip this step and stay frugal):
 - this conversation's context > 50 %: hand multi-step work to an agent (cheaper than carrying it in a long
   conversation); > 85 %: suggest a new session with a short summary.
 
-## 4. Log every agent run (usage log)
+## 4. Save tokens in the main conversation
+The main conversation is the most expensive place to work: every step re-sends its whole history. Agents do the work;
+the main conversation splits it, reviews it and reports. So:
+- **Fresh session for the next batch.** When a batch of work is finished and the conversation is already long (about
+  200k tokens, or > 20 % of the context window), do not start another large batch in it: write a short hand-over note
+  (what is done, what is next, where the files and decisions are) into the project's docs or the shared notes folder,
+  and suggest continuing in a new session. Finish the batch in progress first.
+- **Text before screenshots.** To check a page, read its text or accessibility tree first. Take a screenshot (scaled
+  down, e.g. 0.6) or zoom into a region only where the look matters: layout, colours, wrapping on a narrow screen.
+- **Big browser checks go to an agent.** With many screens to check (roughly 8 or more), give a Sonnet `medium` agent a
+  checklist (addresses, what to look for, the project's rules for test data and accounts) and read its report. A few
+  screens: check them yourself.
+- **Short, targeted briefs.** Point an agent at the exact items, files and line numbers instead of "read the whole
+  document", and ask for a short report.
+- **Never cut the review.** Before accepting an agent's work, read its diff (the diff, not whole files), run the tests
+  and look at the result. This is the safety net that makes the cheaper models safe to use.
+- The main conversation's own model and effort are the user's choice: don't switch them unasked. Moving work to agents
+  and to a fresh session saves more than lowering the main conversation's effort.
+
+## 5. Log every agent run (usage log)
 So the thresholds above can be tuned later, append ONE line per finished subagent run to the usage log
 `~/.claude/kawkas-rules/usage-log.csv`, as soon as you have judged its result. Do it silently (no message to the user
 about it); never log Z0 work you did yourself.
