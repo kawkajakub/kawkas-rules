@@ -1,5 +1,5 @@
 ---
-description: Show in one line how much of the plan's usage limits is used, the level (green/yellow/red) that task-routing will apply, and when the limits reset.
+description: Show in one line how much of the plan's usage limits is used, the level (green/red) that task-routing will apply, and when the limits reset.
 ---
 
 Read the account's usage with `mcp__ccd_session_mgmt__get_usage` (load it with ToolSearch first if it is deferred).
@@ -13,10 +13,11 @@ Otherwise compute, as in the `task-routing` skill of Kawka's Rules:
   limit (if listed);
 - pace = week minus the share of the week already gone (days to reset X → gone = (7 − X) / 7);
 - context = percent of this conversation's context window;
-- level: GREEN if 5h < 80 % and week < 75 % and pace ≤ +10; RED if 5h > 80 % or week > 85 %; otherwise YELLOW.
+- level: RED if 5h > 80 % or week > 85 % (bigger tasks only after asking); otherwise GREEN. There is no yellow level:
+  task-routing never lowers a task's level because of usage.
 
 Answer in the user's language, at most four short lines:
-1. a coloured dot and the level, e.g. "🟢 zielony — można pracować normalnie" / "🟡 żółty — schodzę o stopień taniej" /
+1. a coloured dot and the level, e.g. "🟢 zielony — można pracować normalnie" /
    "🔴 czerwony — tylko małe zadania bez pytania";
 2. "5 h: N % (reset za …) · tydzień: N % (reset za …)" and, if listed, "Fable: N %";
 3. the pace in plain words only if it is above +10 ("tydzień schodzi szybciej niż czas");

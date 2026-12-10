@@ -10,7 +10,7 @@ $ARGUMENTS
 
 (If no request was given above, plan the user's most recent request in this conversation.)
 
-1. Read the account's usage if `mcp__ccd_session_mgmt__get_usage` is available and name the level: green, yellow or red
+1. Read the account's usage if `mcp__ccd_session_mgmt__get_usage` is available and name the level: green or red
    (with the 5-hour and weekly percentages and the time to reset).
 2. Split the request into tasks, each with one checkable result, and mark which can run in parallel and which depend
    on another.

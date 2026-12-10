@@ -18,7 +18,7 @@ demand. No servers and no network access: instructions, one local log file and a
 | Command | What it does |
 |---|---|
 | `/task-plan [request]` | Shows how the request splits into tasks, each task's complexity and the model/effort it would get, and the current usage level — without starting any work. |
-| `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / yellow / red), when they reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
+| `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / red), when they reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
 | `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes, plus 1–3 concrete suggestions for moving the thresholds. Read-only. |
 
 **Progress band.** When Claude splits a request into two or more tasks, a row appears above the prompt: a pixel-art
@@ -50,8 +50,8 @@ tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as
 
    A fix in code that an agent built goes back to **that agent** (it already knows the code). A task that proves harder
    than rated moves up **one** level. Never `max`/`xhigh` unless asked; skills that name a model for a step win.
-3. **Adjust for usage** (Claude desktop app, which can read the plan limits): above 80 % of the 5-hour limit or 75 % of
-   the week, every task goes one level cheaper; above 80 % / 85 %, only small tasks run without asking; a long
+3. **Adjust for usage** (Claude desktop app, which can read the plan limits): a task's level is never lowered because of
+   usage; above 80 % of the 5-hour limit or 85 % of the week, only small tasks run without asking; a long
    conversation (> 50 % of the context window) hands multi-step work to fresh agents, and above 85 % Claude suggests a
    new session.
 4. **Save tokens in the main conversation**: agents do the work, the main conversation splits, reviews and reports.
@@ -137,6 +137,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.10.0 — task-routing: a task's level is never lowered because of usage (no "one level cheaper", no Fable → Opus switch); `/limits` shows only green or red.
 - 1.9.1 — task-routing: EVERY creative task is Z3 (Opus medium agent), with no exceptions for size; design is no longer Z4.
 - 1.9.0 — task-routing: creative work (naming, logos, banners, thumbnails, style, scripts, judging what is catchy) is at least Z3 on Opus, the design itself Z4 (Opus high); creative research is split into facts (Sonnet) and conclusions (Opus).
 - 1.8.0 — task-routing: cheaper-by-one-level only above 80 % of the 5-hour limit or 75 % of the week (was 50 % / 60 %); the table's model and effort are used exactly — a cheaper-model preference relayed by another session does not lower them.
@@ -159,9 +160,9 @@ with a `SKILL.md`.
 
 ### Po polsku, w skrócie
 Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności (model i wysiłek
-dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie; o poziom taniej dopiero powyżej 80 % limitu pięciogodzinnego albo 75 % tygodniowego), prosty język,
+dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie; poziomu nigdy nie obniża się z powodu zużycia limitów), prosty język,
 pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
-startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/żółty/czerwony). Po każdym agencie
+startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/czerwony). Po każdym agencie
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy
 trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Sześć testów
 automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
