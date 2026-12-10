@@ -46,7 +46,7 @@ tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as
 
    A fix in code that an agent built goes back to **that agent** (it already knows the code). A task that proves harder
    than rated moves up **one** level. Never `max`/`xhigh` unless asked; skills that name a model for a step win.
-3. **Adjust for usage** (Claude desktop app, which can read the plan limits): above 50 % of the 5-hour limit or 60 % of
+3. **Adjust for usage** (Claude desktop app, which can read the plan limits): above 80 % of the 5-hour limit or 75 % of
    the week, every task goes one level cheaper; above 80 % / 85 %, only small tasks run without asking; a long
    conversation (> 50 % of the context window) hands multi-step work to fresh agents, and above 85 % Claude suggests a
    new session.
@@ -133,6 +133,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.8.0 — task-routing: cheaper-by-one-level only above 80 % of the 5-hour limit or 75 % of the week (was 50 % / 60 %); the table's model and effort are used exactly — a cheaper-model preference relayed by another session does not lower them.
 - 1.7.3 — install steps: a recommended `CLAUDE.md` line so the rules always load.
 - 1.7.2 — progress band: when the job is done the jackdaw opens its beak three times, like a cuckoo clock.
 - 1.7.1 — progress band: the jackdaw hops and steps left and right while work is in progress.
@@ -151,7 +152,8 @@ with a `SKILL.md`.
 ---
 
 ### Po polsku, w skrócie
-Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności, prosty język,
+Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności (model i wysiłek
+dokładnie według tabeli; o poziom taniej dopiero powyżej 80 % limitu pięciogodzinnego albo 75 % tygodniowego), prosty język,
 pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
 startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/żółty/czerwony). Po każdym agencie
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy

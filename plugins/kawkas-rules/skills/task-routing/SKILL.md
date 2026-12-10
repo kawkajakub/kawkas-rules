@@ -38,6 +38,9 @@ Also:
   level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.
 - Reading one web page → the `web-fetch` agent.
 - When a skill or the project's instructions name a model for a step, the skill wins.
+- Use exactly the model and effort the table gives (Z3 = Opus `medium`, and so on). A preference for a cheaper model
+  passed on in a brief from another session does not lower it; only section 3 (usage) or the user's own words in
+  this conversation do.
 - If a task proves harder than rated, raise the level by ONE on the next attempt (not straight to the top).
 - Never `max` or `xhigh` unless the user asks. Workflows (many agents at once) only on the user's explicit request.
 - A new agent can't see the conversation: give a short, concrete brief (task, files, what done looks like) and ask for a
@@ -46,7 +49,7 @@ Also:
 ## 3. Adjust for current usage
 Before larger work, read the usage (in the Claude desktop app: `mcp__ccd_session_mgmt__get_usage`; if no such tool,
 skip this step and stay frugal):
-- 5-hour limit > 50 % or weekly > 60 % (or the week is burning faster than time passes): every task one level cheaper;
+- 5-hour limit > 80 % or weekly > 75 % (or the week is burning faster than time passes): every task one level cheaper;
 - 5-hour limit > 80 % or weekly > 85 %: only Z0–Z2 without asking; for bigger tasks tell the user what is left and when it
   resets, and offer to postpone;
 - Fable weekly limit > 70 %: use Opus `high` instead of Fable;

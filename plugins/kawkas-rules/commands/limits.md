@@ -13,7 +13,7 @@ Otherwise compute, as in the `task-routing` skill of Kawka's Rules:
   limit (if listed);
 - pace = week minus the share of the week already gone (days to reset X → gone = (7 − X) / 7);
 - context = percent of this conversation's context window;
-- level: GREEN if 5h < 50 % and week < 60 % and pace ≤ +10; RED if 5h > 80 % or week > 85 %; otherwise YELLOW.
+- level: GREEN if 5h < 80 % and week < 75 % and pace ≤ +10; RED if 5h > 80 % or week > 85 %; otherwise YELLOW.
 
 Answer in the user's language, at most four short lines:
 1. a coloured dot and the level, e.g. "🟢 zielony — można pracować normalnie" / "🟡 żółty — schodzę o stopień taniej" /
