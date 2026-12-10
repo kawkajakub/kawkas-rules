@@ -26,7 +26,8 @@ jackdaw that hops and steps left and right while the work is in progress and, wh
 opens its beak three times like a cuckoo-clock bird before standing still; the
 job's title, a pixel progress bar and "done/total · Z-level of the current task" (e.g. `2/5 · Z3`); a green dot
 pulses on the icon while a subagent is at work, and ✕ hides the row. Claude feeds it through the plugin's `progress`
-tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as a graphic, the terminal as a text bar.
+tool (`hooks/band.tsx`, a Claude Code hooks module). When work continues after a stage is done, Claude starts a new plan in the band at once, so it
+never stays empty while agents work. The desktop app draws it as a graphic, the terminal as a text bar.
 
 ## How task routing works
 
@@ -140,6 +141,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.14.1 — task-routing: the progress band gets a new plan as soon as the next stage starts; `finished` only when the whole job is over.
 - 1.14.0 — task-routing: Fable starts every job that splits into 2 or more tasks (plan, levels, briefs, foundations); execution follows the table. Single small steps go without Fable.
 - 1.13.0 — task-routing: the foundations of every new project, module or larger feature (architecture, data model, plan, key decisions) go to a Fable high agent; the implementation follows the table.
 - 1.12.0 — task-routing: never suggest a new session in the middle of work (the 85 % mid-work prompt is gone); only after a finished batch above 70 %.
@@ -176,7 +178,7 @@ trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które pr
 automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
 Oszczędzanie tokenów: po zakończonej partii pracy, gdy rozmowa zajmuje ponad 70 % pamięci, Claude proponuje nową sesję, strony sprawdza najpierw
 jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
-(np. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo, a na koniec, jak kukułka z zegara, trzy razy
+(np. Gdy praca idzie dalej po zakończonym etapie, od razu pojawia się nowy plan, więc pasek nie znika, gdy pracują agenci. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo, a na koniec, jak kukułka z zegara, trzy razy
 otwiera dziób. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
 `claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`. Dla pewności, że zasady
 zawsze się wczytają, dopisz do globalnego `~/.claude/CLAUDE.md` linijki z punktu 4 instrukcji instalacji.

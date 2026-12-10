@@ -18,6 +18,10 @@ Progress band: if the tool `mcp__kawkas-rules__progress` is available and the re
 plan to it right after the split (`title` = a few words in the user's language, `tasks` = each task's title and level
 Z0–Z5), call it again with `done` each time a task is finished and accepted, and once with `finished: true` at the end.
 It draws the progress bar with the jackdaw above the prompt; it never replaces the task list.
+`finished: true` only when the user's whole job is over. When the work goes on after a stop (the user approves
+and the next stage starts, or a new batch begins), report a NEW plan with a new `title` right away, in the same
+message as the first tool call of that stage; never leave the band empty while agents are working (decision of
+10.12.2026, after the band vanished during episode 2 of a film).
 
 ## 2. Rate each task's complexity (Z0–Z5)
 Weigh: how much must be read and understood, how uncertain the solution is, what a mistake costs, whether judgement is
