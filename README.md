@@ -44,8 +44,8 @@ tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as
    | Z4 hard | a large new system, a bug with an unknown cause | agent | Opus high |
    | Z5 hardest | a task Opus high already failed once | agent | Fable high |
 
-   **Foundations** of every new project, module or larger feature (architecture, data model, plan, key design decisions)
-   are worked out by a Fable high agent, whatever the size; the implementation then follows the table.
+   **Fable starts every job** with 2 or more tasks: a Fable high agent makes the plan (split, levels, briefs and, for new
+   things, the foundations — architecture, data model, key decisions); the tasks then run on the executors in the table.
 
    **Every creative task** (names, logos, banners, thumbnails, visual style, scripts, jokes, sound choices, judging
    what is catchy) is Z3 — an Opus medium agent, whatever its size, never a cheaper model and never done in the main
@@ -140,6 +140,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.14.0 — task-routing: Fable starts every job that splits into 2 or more tasks (plan, levels, briefs, foundations); execution follows the table. Single small steps go without Fable.
 - 1.13.0 — task-routing: the foundations of every new project, module or larger feature (architecture, data model, plan, key decisions) go to a Fable high agent; the implementation follows the table.
 - 1.12.0 — task-routing: never suggest a new session in the middle of work (the 85 % mid-work prompt is gone); only after a finished batch above 70 %.
 - 1.11.0 — task-routing: a fresh session after a finished batch only above 70 % of the context window (was about 200k tokens / 20 %); a new, unrelated topic always goes to a new session.
@@ -167,7 +168,7 @@ with a `SKILL.md`.
 ### Po polsku, w skrócie
 Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności (model i wysiłek
 dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie; poziomu nigdy nie obniża się z powodu zużycia limitów), prosty język
-(fundamenty każdego nowego projektu lub większej funkcji — architektura, model danych, plan — projektuje agent na Fable),
+(każdą pracę z co najmniej 2 zadaniami zaczyna agent na Fable: plan, podział, instrukcje i fundamenty nowych rzeczy),
 pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
 startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/czerwony). Po każdym agencie
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy

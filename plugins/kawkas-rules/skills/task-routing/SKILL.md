@@ -33,11 +33,12 @@ needed (style, design, review), how many steps and checks.
 | Z5 hardest | a task Opus `high` already failed once; a very intricate algorithm | agent | Fable `high` |
 
 Also:
-- **Foundations go to Fable** (decision of 10.12.2026, so every project is as good as it can be): the foundations of
-  every new project, module or larger feature — architecture, data model (tables, migrations), how the work splits into
-  parts, key design decisions and the plan the implementation will follow — are worked out by a Fable `high` agent,
-  whatever the size. The implementation itself then follows the table above. Small fixes and changes inside an existing
-  design have no new foundations and do not go to Fable.
+- **Fable starts every job** (decisions of 10.12.2026, so every project is as good as it can be): every request that
+  splits into 2 or more tasks — building, fixes, reviews, anything — begins with a Fable `high` agent. It reads what it
+  needs and returns the plan: the split into tasks, each task's level Z0–Z5, the files each task may touch, the
+  briefs for the executors and, for a new project, module or larger feature, the foundations (architecture, data model
+  with tables and migrations, key design decisions). You check the plan, then the tasks run on the executors the table
+  gives. A request that is a single small step (a one-line change, a question, one command) does not need Fable.
 - A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
   Exception: when that agent FAILED at the task (could not find or fix it), do not resume it — start a new agent one
   level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.
