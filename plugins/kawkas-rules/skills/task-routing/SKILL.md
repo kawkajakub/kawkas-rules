@@ -33,6 +33,11 @@ needed (style, design, review), how many steps and checks.
 | Z5 hardest | a task Opus `high` already failed once; a very intricate algorithm | agent | Fable `high` |
 
 Also:
+- **Foundations go to Fable** (decision of 10.12.2026, so every project is as good as it can be): the foundations of
+  every new project, module or larger feature — architecture, data model (tables, migrations), how the work splits into
+  parts, key design decisions and the plan the implementation will follow — are worked out by a Fable `high` agent,
+  whatever the size. The implementation itself then follows the table above. Small fixes and changes inside an existing
+  design have no new foundations and do not go to Fable.
 - A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
   Exception: when that agent FAILED at the task (could not find or fix it), do not resume it — start a new agent one
   level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.
