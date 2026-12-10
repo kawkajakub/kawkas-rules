@@ -178,8 +178,8 @@ trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które pr
 automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
 Oszczędzanie tokenów: po zakończonej partii pracy, gdy rozmowa zajmuje ponad 70 % pamięci, Claude proponuje nową sesję, strony sprawdza najpierw
 jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
-(np. Gdy praca idzie dalej po zakończonym etapie, od razu pojawia się nowy plan, więc pasek nie znika, gdy pracują agenci. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo, a na koniec, jak kukułka z zegara, trzy razy
-otwiera dziób. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
+(np. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo, a na koniec, jak kukułka z zegara, trzy razy
+otwiera dziób. Gdy praca idzie dalej po zakończonym etapie, od razu pojawia się nowy plan, więc pasek nie znika, gdy pracują agenci. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
 `claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`. Dla pewności, że zasady
 zawsze się wczytają, dopisz do globalnego `~/.claude/CLAUDE.md` linijki z punktu 4 instrukcji instalacji.
 License: MIT.
