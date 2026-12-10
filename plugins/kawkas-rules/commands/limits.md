@@ -21,4 +21,4 @@ Answer in the user's language, at most four short lines:
    "🔴 czerwony — tylko małe zadania bez pytania";
 2. "5 h: N % (reset za …) · tydzień: N % (reset za …)" and, if listed, "Fable: N %";
 3. the pace in plain words only if it is above +10 ("tydzień schodzi szybciej niż czas");
-4. "rozmowa: N % pamięci" and, above 85 %, "warto zacząć nową sesję".
+4. "rozmowa: N % pamięci" and, above 70 %, "po skończonej pracy warto zacząć nową sesję" (never mid-work).

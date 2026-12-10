@@ -58,7 +58,8 @@ skip this step). The level of a task is NEVER lowered because of usage (decision
 - 5-hour limit > 80 % or weekly > 85 %: only Z0–Z2 without asking; for bigger tasks tell the user what is left and when it
   resets, and offer to postpone;
 - this conversation's context > 50 %: hand multi-step work to an agent (cheaper than carrying it in a long
-  conversation); > 85 %: suggest a new session with a short summary.
+  conversation). Never suggest or move to a new session in the middle of work (decision of 10.12.2026) — only after a
+  finished batch, see section 4.
 
 ## 4. Save tokens in the main conversation
 The main conversation is the most expensive place to work: every step re-sends its whole history. Agents do the work;
@@ -68,7 +69,7 @@ the main conversation splits it, reviews it and reports. So:
   conversation's knowledge is worth keeping), do not start another large batch in it: write a short hand-over note
   (what is done, what is next, where the files and decisions are) into the project's docs or the shared notes folder,
   and suggest continuing in a new session. Finish the batch in progress first. A new, unrelated topic goes to a new
-  session whatever the percentage.
+  session whatever the percentage. Never in the middle of work: the batch in progress is always finished here.
 - **Text before screenshots.** To check a page, read its text or accessibility tree first. Take a screenshot (scaled
   down, e.g. 0.6) or zoom into a region only where the look matters: layout, colours, wrapping on a narrow screen.
 - **Big browser checks go to an agent.** With many screens to check (roughly 8 or more), give a Sonnet `medium` agent a

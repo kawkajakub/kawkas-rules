@@ -52,8 +52,8 @@ tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as
    than rated moves up **one** level. Never `max`/`xhigh` unless asked; skills that name a model for a step win.
 3. **Adjust for usage** (Claude desktop app, which can read the plan limits): a task's level is never lowered because of
    usage; above 80 % of the 5-hour limit or 85 % of the week, only small tasks run without asking; a long
-   conversation (> 50 % of the context window) hands multi-step work to fresh agents, and above 85 % Claude suggests a
-   new session.
+   conversation (> 50 % of the context window) hands multi-step work to fresh agents; a new session is
+   suggested only after a finished batch, never in the middle of work.
 4. **Save tokens in the main conversation**: agents do the work, the main conversation splits, reviews and reports.
    After a finished batch in a long conversation (over 70 % of the context window) Claude writes a hand-over note and suggests a new
    session; pages are checked as text first and screenshots only where the look matters; big browser checks (8+ screens)
@@ -137,6 +137,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.12.0 — task-routing: never suggest a new session in the middle of work (the 85 % mid-work prompt is gone); only after a finished batch above 70 %.
 - 1.11.0 — task-routing: a fresh session after a finished batch only above 70 % of the context window (was about 200k tokens / 20 %); a new, unrelated topic always goes to a new session.
 - 1.10.0 — task-routing: a task's level is never lowered because of usage (no "one level cheaper", no Fable → Opus switch); `/limits` shows only green or red.
 - 1.9.1 — task-routing: EVERY creative task is Z3 (Opus medium agent), with no exceptions for size; design is no longer Z4.
