@@ -103,6 +103,15 @@ cases pass with the plugin; without it the four rule cases score 0.
    claude plugin install kawkas-rules@kawkas-rules
    ```
 3. Start a new Claude Code session. Try `/task-plan build a contact form with tests`.
+4. Recommended: make the rules certain to load. Claude loads each rule when its description fits the task, which
+   usually works, but a line in your global `CLAUDE.md` (`~/.claude/CLAUDE.md`, create it if missing) makes it a
+   standing instruction in every project:
+   ```
+   ## Kawka's Rules
+   Before planning multi-step work, before starting any subagent and after it finishes, load the skill
+   `kawkas-rules:task-routing` and apply it in full. The plugin's other rules always apply too: load
+   `plain-language`, `ask-before-spending` and `facts-with-sources` when they fit.
+   ```
 
 Updates: `claude plugin marketplace update kawkas-rules` fetches the latest version from GitHub (or turn on automatic
 updates for this marketplace in `/plugin`).
@@ -124,6 +133,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.7.3 — install steps: a recommended `CLAUDE.md` line so the rules always load.
 - 1.7.2 — progress band: when the job is done the jackdaw opens its beak three times, like a cuckoo clock.
 - 1.7.1 — progress band: the jackdaw hops and steps left and right while work is in progress.
 - 1.7.0 — task-routing: saving tokens in the main conversation (new session after a batch, text before screenshots, big browser checks to an agent, short briefs, review never cut).
@@ -151,5 +161,6 @@ Oszczędzanie tokenów: po zakończonej partii pracy w długiej rozmowie Claude 
 jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
 (np. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo, a na koniec, jak kukułka z zegara, trzy razy
 otwiera dziób. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
-`claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`.
+`claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`. Dla pewności, że zasady
+zawsze się wczytają, dopisz do globalnego `~/.claude/CLAUDE.md` linijki z punktu 4 instrukcji instalacji.
 License: MIT.
