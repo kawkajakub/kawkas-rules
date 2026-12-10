@@ -157,6 +157,7 @@ claude plugin install kawkas-cleanup@kawkas-rules
 - [x] Second plugin: Kawka's Cleanup (safe Windows disk cleanup)
 
 ## Version history
+- 1.17.0 — task-routing: an agent started for a planned task gets the task's title as its description, so progress views can match them.
 - 1.16.0 — task-routing: safe parallel work — commit only your own files, independent security review for input-handling features, separate hosts and ports for parallel browser checks (and stopping leftover servers), no `sed -i` edits on Windows.
 - 1.15.0 — task-routing: Fable only where it pays off — foundations of new large modules, Z5 and high-risk decisions; no longer for planning every job with 2+ tasks (overkill for fixes, analyses and status maps).
 - 1.14.1 — task-routing: the progress band gets a new plan as soon as the next stage starts; `finished` only when the whole job is over.

@@ -16,7 +16,8 @@ for each (e.g. "Build the 3D rooms — agent, Opus high").
 
 Progress band: if the tool `mcp__kawkas-rules__progress` is available and the request has 2 or more tasks, report the
 plan to it right after the split (`title` = a few words in the user's language, `tasks` = each task's title and level
-Z0–Z5), call it again with `done` each time a task is finished and accepted, and once with `finished: true` at the end.
+Z0–Z5), call it again with `done` each time a task is finished and accepted, and once with `finished: true` at the end. When you start an agent for a task of the plan, give the Agent tool the task's title (as reported to the band) as its `description`,
+so the band can match the agent to its planned task.
 It draws the progress bar with the jackdaw above the prompt; it never replaces the task list.
 `finished: true` only when the user's whole job is over. When the work goes on after a stop (the user approves
 and the next stage starts, or a new batch begins), report a NEW plan with a new `title` right away, in the same
