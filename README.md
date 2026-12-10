@@ -55,7 +55,7 @@ tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as
    conversation (> 50 % of the context window) hands multi-step work to fresh agents, and above 85 % Claude suggests a
    new session.
 4. **Save tokens in the main conversation**: agents do the work, the main conversation splits, reviews and reports.
-   After a finished batch in a long conversation (about 200k tokens) Claude writes a hand-over note and suggests a new
+   After a finished batch in a long conversation (over 70 % of the context window) Claude writes a hand-over note and suggests a new
    session; pages are checked as text first and screenshots only where the look matters; big browser checks (8+ screens)
    go to a Sonnet agent with a checklist; agent briefs point at exact files and lines. The review of every agent's diff,
    tests and result is never cut.
@@ -137,6 +137,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.11.0 — task-routing: a fresh session after a finished batch only above 70 % of the context window (was about 200k tokens / 20 %); a new, unrelated topic always goes to a new session.
 - 1.10.0 — task-routing: a task's level is never lowered because of usage (no "one level cheaper", no Fable → Opus switch); `/limits` shows only green or red.
 - 1.9.1 — task-routing: EVERY creative task is Z3 (Opus medium agent), with no exceptions for size; design is no longer Z4.
 - 1.9.0 — task-routing: creative work (naming, logos, banners, thumbnails, style, scripts, judging what is catchy) is at least Z3 on Opus, the design itself Z4 (Opus high); creative research is split into facts (Sonnet) and conclusions (Opus).
@@ -166,7 +167,7 @@ startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy
 trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Sześć testów
 automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
-Oszczędzanie tokenów: po zakończonej partii pracy w długiej rozmowie Claude proponuje nową sesję, strony sprawdza najpierw
+Oszczędzanie tokenów: po zakończonej partii pracy, gdy rozmowa zajmuje ponad 70 % pamięci, Claude proponuje nową sesję, strony sprawdza najpierw
 jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
 (np. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo, a na koniec, jak kukułka z zegara, trzy razy
 otwiera dziób. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
