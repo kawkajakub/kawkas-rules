@@ -1,13 +1,20 @@
 {
   "name": "kawkas-rules",
   "owner": { "name": "Kawka" },
-  "metadata": { "description": "Kawka's Rules: the personal working rules for Claude Code, for every project." },
+  "metadata": { "description": "Kawka's plugins for Claude Code: personal working rules for every project, and a safe Windows disk cleanup." },
   "plugins": [
     {
       "name": "kawkas-rules",
       "source": "./plugins/kawkas-rules",
       "description": "Kawka's Rules for Claude Code. Task routing by complexity (Z0-Z5) and usage, plain language, ask before spending, facts with sources, a usage log, and the /task-plan, /limits and /usage-report commands, and a progress band with the jackdaw above the prompt.",
       "version": "1.14.0",
+      "category": "skill"
+    },
+    {
+      "name": "kawkas-cleanup",
+      "source": "./plugins/kawkas-cleanup",
+      "description": "Kawka's Cleanup for Claude Code: a safe Windows 10/11 disk cleanup. A read-only scan, an analysis, a plan built from your answers, cleanup with a yes/no at every step, and a check of the log afterwards.",
+      "version": "1.0.0",
       "category": "skill"
     }
   ]
