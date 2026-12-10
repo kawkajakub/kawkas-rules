@@ -131,6 +131,16 @@ or `~/claude/kawkas-rules` — Claude reads the plugin from there, don't delete 
 To use your own rules, edit the skills in `plugins/kawkas-rules/skills/` (each is plain Markdown) or add a new folder
 with a `SKILL.md`.
 
+## Also in this marketplace: Kawka's Cleanup
+
+A second, separate plugin: a **safe Windows 10/11 disk cleanup** (`windows-disk-cleanup` skill). Claude scans the disk
+read-only, explains what takes the space, asks which groups to clean and which peripherals you use, and then a script
+removes only what you approved, asking yes/no at every step; afterwards Claude checks the log. Details:
+[plugins/kawkas-cleanup](plugins/kawkas-cleanup/README.md).
+```
+claude plugin install kawkas-cleanup@kawkas-rules
+```
+
 ## Roadmap
 - [x] Rules as skills: task-routing, plain-language, ask-before-spending, facts-with-sources
 - [x] `/task-plan` command
@@ -139,6 +149,7 @@ with a `SKILL.md`.
 - [x] Automated tests (`claude plugin eval`) that the rules load when they should
 - [x] Plugin icon (a jackdaw — "kawka" in Polish; drawn by `make_icon.py`, option A)
 - [x] GitHub repository: install and update with one command
+- [x] Second plugin: Kawka's Cleanup (safe Windows disk cleanup)
 
 ## Version history
 - 1.14.1 — task-routing: the progress band gets a new plan as soon as the next stage starts; `finished` only when the whole job is over.
