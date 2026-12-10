@@ -45,8 +45,9 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    | Z4 hard | a large new system, a bug with an unknown cause | agent | Opus high |
    | Z5 hardest | a task Opus high already failed once | agent | Fable high |
 
-   **Fable starts every job** with 2 or more tasks: a Fable high agent makes the plan (split, levels, briefs and, for new
-   things, the foundations — architecture, data model, key decisions); the tasks then run on the executors in the table.
+   **Fable only where it pays off:** the foundations of a new, large module or feature (new data model, architecture,
+   high risk), Z5 tasks and high-risk decisions (security, money, data loss). Planning fixes and ordinary batches,
+   analyses and visualisations of existing material, reviews and reports go to the main conversation or Opus medium.
 
    **Every creative task** (names, logos, banners, thumbnails, visual style, scripts, jokes, sound choices, judging
    what is catchy) is Z3 — an Opus medium agent, whatever its size, never a cheaper model and never done in the main
@@ -153,6 +154,7 @@ claude plugin install kawkas-cleanup@kawkas-rules
 - [x] Second plugin: Kawka's Cleanup (safe Windows disk cleanup)
 
 ## Version history
+- 1.15.0 — task-routing: Fable only where it pays off — foundations of new large modules, Z5 and high-risk decisions; no longer for planning every job with 2+ tasks (overkill for fixes, analyses and status maps).
 - 1.14.1 — task-routing: the progress band gets a new plan as soon as the next stage starts; `finished` only when the whole job is over.
 - 1.14.0 — task-routing: Fable starts every job that splits into 2 or more tasks (plan, levels, briefs, foundations); execution follows the table. Single small steps go without Fable.
 - 1.13.0 — task-routing: the foundations of every new project, module or larger feature (architecture, data model, plan, key decisions) go to a Fable high agent; the implementation follows the table.
@@ -182,7 +184,7 @@ claude plugin install kawkas-cleanup@kawkas-rules
 ### Po polsku, w skrócie
 Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności (model i wysiłek
 dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie; poziomu nigdy nie obniża się z powodu zużycia limitów), prosty język
-(każdą pracę z co najmniej 2 zadaniami zaczyna agent na Fable: plan, podział, instrukcje i fundamenty nowych rzeczy),
+(Fable tylko tam, gdzie się opłaca: fundamenty nowych dużych modułów, zadania Z5 i decyzje wysokiego ryzyka),
 pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
 startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/czerwony). Po każdym agencie
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy

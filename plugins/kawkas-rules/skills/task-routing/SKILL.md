@@ -37,12 +37,17 @@ needed (style, design, review), how many steps and checks.
 | Z5 hardest | a task Opus `high` already failed once; a very intricate algorithm | agent | Fable `high` |
 
 Also:
-- **Fable starts every job** (decisions of 10.12.2026, so every project is as good as it can be): every request that
-  splits into 2 or more tasks — building, fixes, reviews, anything — begins with a Fable `high` agent. It reads what it
-  needs and returns the plan: the split into tasks, each task's level Z0–Z5, the files each task may touch, the
-  briefs for the executors and, for a new project, module or larger feature, the foundations (architecture, data model
-  with tables and migrations, key design decisions). You check the plan, then the tasks run on the executors the table
-  gives. A request that is a single small step (a one-line change, a question, one command) does not need Fable.
+- **Fable only where it pays off** (decision of 10.12.2026, replaces "Fable starts every job"): a Fable `high` agent is
+  used only when the work is NEW and a mistake in its plan would be EXPENSIVE to undo:
+  1. the foundations of a new, large module or feature with a new data model (tables, migrations), new architecture
+     or high risk (e.g. reading the company mailbox, payments, permissions);
+  2. Z5: Opus `high` already failed once, or a very intricate algorithm;
+  3. high-risk decisions: security, money, possible data loss.
+  NOT Fable: planning fixes, polish and ordinary batches (the main conversation plans them; an Opus `medium` agent when
+  the plan needs a lot of reading), analyses, summaries and visualisations of existing material (e.g. a status map of a
+  process), code reviews and reports (Opus `medium`, Z3), mechanical work and browser checks (Sonnet / Haiku).
+  Quick test before using Fable: is it new, and would a mistake in the plan be costly (data, security, architecture)?
+  If not, Fable is overkill.
 - A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
   Exception: when that agent FAILED at the task (could not find or fix it), do not resume it — start a new agent one
   level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.
