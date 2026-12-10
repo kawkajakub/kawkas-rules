@@ -44,6 +44,9 @@ tool (`hooks/band.tsx`, a Claude Code hooks module). The desktop app draws it as
    | Z4 hard | a large new system, a bug with an unknown cause, design or artistic review | agent | Opus high |
    | Z5 hardest | a task Opus high already failed once | agent | Fable high |
 
+   **Creative work** (names, logos, banners, thumbnails, visual style, scripts, jokes, sound choices, judging what
+   is catchy) never goes below Opus: at least Z3, and designing or judging the look itself is Z4 (Opus high).
+
    A fix in code that an agent built goes back to **that agent** (it already knows the code). A task that proves harder
    than rated moves up **one** level. Never `max`/`xhigh` unless asked; skills that name a model for a step win.
 3. **Adjust for usage** (Claude desktop app, which can read the plan limits): above 80 % of the 5-hour limit or 75 % of
@@ -133,6 +136,7 @@ with a `SKILL.md`.
 - [x] GitHub repository: install and update with one command
 
 ## Version history
+- 1.9.0 — task-routing: creative work (naming, logos, banners, thumbnails, style, scripts, judging what is catchy) is at least Z3 on Opus, the design itself Z4 (Opus high); creative research is split into facts (Sonnet) and conclusions (Opus).
 - 1.8.0 — task-routing: cheaper-by-one-level only above 80 % of the 5-hour limit or 75 % of the week (was 50 % / 60 %); the table's model and effort are used exactly — a cheaper-model preference relayed by another session does not lower them.
 - 1.7.3 — install steps: a recommended `CLAUDE.md` line so the rules always load.
 - 1.7.2 — progress band: when the job is done the jackdaw opens its beak three times, like a cuckoo clock.
@@ -153,7 +157,7 @@ with a `SKILL.md`.
 
 ### Po polsku, w skrócie
 Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności (model i wysiłek
-dokładnie według tabeli; o poziom taniej dopiero powyżej 80 % limitu pięciogodzinnego albo 75 % tygodniowego), prosty język,
+dokładnie według tabeli; prace twórcze — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — zawsze na Opusie; o poziom taniej dopiero powyżej 80 % limitu pięciogodzinnego albo 75 % tygodniowego), prosty język,
 pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
 startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/żółty/czerwony). Po każdym agencie
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy
