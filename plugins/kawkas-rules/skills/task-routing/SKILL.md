@@ -28,8 +28,8 @@ needed (style, design, review), how many steps and checks.
 | Z0 trivial | change one number, a camera value, a line in a file already known from this conversation | yourself, no agent | — |
 | Z1 mechanical | renames, file conversion, run tests and report, fetch data with a tool | agent | Haiku `low` (Sonnet `low` when code must be read) |
 | Z2 simple | gather facts on the web, a small script, a one-file change from a clear brief, a checklist review | agent | Sonnet `medium` |
-| Z3 medium | a feature across a few files with a clear spec, an audio mix, a refactor, a review needing judgement | agent | Opus `medium` |
-| Z4 hard | building a large new system, debugging an unknown cause, design and artistic review | agent | Opus `high` |
+| Z3 medium | a feature across a few files with a clear spec, an audio mix, a refactor, a review needing judgement, EVERY creative task | agent | Opus `medium` |
+| Z4 hard | building a large new system, debugging an unknown cause | agent | Opus `high` |
 | Z5 hardest | a task Opus `high` already failed once; a very intricate algorithm | agent | Fable `high` |
 
 Also:
@@ -38,13 +38,12 @@ Also:
   level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.
 - Reading one web page → the `web-fetch` agent.
 - When a skill or the project's instructions name a model for a step, the skill wins.
-- Creative work never goes below Opus: naming, logos, banners, thumbnails, visual style, scripts and jokes, music
-  and sound choices, or judging what is catchy, funny or beautiful. Such a task is at least Z3 (Opus `medium`);
-  designing or judging the look itself (a logo, a banner, a style, an artistic review) is Z4 (Opus `high`). A
-  research task that ends in creative recommendations ("what works, what should we call it") counts as creative
-  too: rate it Z3, or split it into fact-gathering (Z2, Sonnet) plus the creative conclusions (Z3+, Opus).
-  Creative work you would do yourself in the main conversation goes to an Opus agent as well when it is more
-  than a one-line tweak.
+- EVERY creative task is Z3 (an agent on Opus `medium`) — no exceptions, whatever its size: naming, logos,
+  banners, thumbnails, visual style, scripts and jokes, music and sound choices, judging what is catchy, funny or
+  beautiful, artistic review. Not lower (never Sonnet or Haiku), and never done by yourself in the main
+  conversation, not even a one-line tweak. Only the general rules move it: a failed attempt goes one level up.
+  A research task that ends in creative recommendations ("what works, what should we call it") is creative too:
+  split it into fact-gathering (Z2, Sonnet) and the creative conclusions (Z3, Opus).
 - Use exactly the model and effort the table gives (Z3 = Opus `medium`, and so on). A preference for a cheaper model
   passed on in a brief from another session does not lower it; only section 3 (usage) or the user's own words in
   this conversation do.
