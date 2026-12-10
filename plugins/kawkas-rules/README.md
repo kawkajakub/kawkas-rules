@@ -63,7 +63,10 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    After a finished batch in a long conversation (over 70 % of the context window) Claude writes a hand-over note and suggests a new
    session; pages are checked as text first and screenshots only where the look matters; big browser checks (8+ screens)
    go to a Sonnet agent with a checklist; agent briefs point at exact files and lines. The review of every agent's diff,
-   tests and result is never cut.
+. **Safe parallel work**: commit only your own files when others work in the same folder; a fresh agent reviews
+   security before committing anything that takes outside input (e-mail, forms, API, files); parallel browser checks
+   use separate host names and ports, and leftover test servers are stopped; on Windows, no `sed -i` edits (line endings,
+   UTF-8).
 
 Why: a fresh agent can't see the conversation and must re-read the code, so tiny edits are cheapest done in place;
 large builds deserve a strong model, but "max" effort and the top model are rarely needed and burn the limits fastest.
@@ -154,6 +157,7 @@ claude plugin install kawkas-cleanup@kawkas-rules
 - [x] Second plugin: Kawka's Cleanup (safe Windows disk cleanup)
 
 ## Version history
+- 1.16.0 — task-routing: safe parallel work — commit only your own files, independent security review for input-handling features, separate hosts and ports for parallel browser checks (and stopping leftover servers), no `sed -i` edits on Windows.
 - 1.15.0 — task-routing: Fable only where it pays off — foundations of new large modules, Z5 and high-risk decisions; no longer for planning every job with 2+ tasks (overkill for fixes, analyses and status maps).
 - 1.14.1 — task-routing: the progress band gets a new plan as soon as the next stage starts; `finished` only when the whole job is over.
 - 1.14.0 — task-routing: Fable starts every job that splits into 2 or more tasks (plan, levels, briefs, foundations); execution follows the table. Single small steps go without Fable.
@@ -191,7 +195,7 @@ Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.c
 trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Sześć testów
 automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
 Oszczędzanie tokenów: po zakończonej partii pracy, gdy rozmowa zajmuje ponad 70 % pamięci, Claude proponuje nową sesję, strony sprawdza najpierw
-jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
+jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Przy pracy równoległej: commit tylko własnych plików, niezależny przegląd bezpieczeństwa przed commitem funkcji przyjmujących dane z zewnątrz, osobne adresy dla agentów sprawdzających w przeglądarce, na Windowsie bez `sed -i`. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
 (np. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo, a na koniec, jak kukułka z zegara, trzy razy
 otwiera dziób. Gdy praca idzie dalej po zakończonym etapie, od razu pojawia się nowy plan, więc pasek nie znika, gdy pracują agenci. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
 `claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`. Dla pewności, że zasady

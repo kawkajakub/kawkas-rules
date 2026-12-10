@@ -128,3 +128,17 @@ Append with the shell you have; it creates the folder and the header line the fi
 If an agent was sent back for fixes, change nothing already written: its first line says `fixes`, and the resumed run
 gets its own line with the next `round`. If the log can't be written (no shell, permission refused), skip it and go on.
 `/usage-report` summarises the log.
+
+## 6. Safe parallel work (decision of 10.12.2026)
+- **Commit only your own files.** When another session or other agents work in the same folder, never commit
+  "everything" (`git add -A`): name the files you changed. Someone else's unfinished work must not slip into your commit.
+- **Independent security review before committing input-handling features.** When a feature takes data from outside
+  (e-mail, web forms, an API endpoint, uploaded files), a fresh Opus `medium` agent that did not build it reviews it
+  read-only before the commit: injection, escaping, permissions, resource exhaustion, secrets in logs. Fix what it
+  confirms, then commit.
+- **Parallel browser checks:** every agent gets its own address (its own port AND its own host name, e.g.
+  `localhost:8101` and `127.0.0.1:8102` — cookies are shared per host, so logins on the same host log each other out).
+  At the end, check that no test server is still listening (list listening ports) and stop the leftovers.
+- **Windows: no `sed -i` for edits.** It can rewrite the line endings of the whole file (CRLF → LF) or break UTF-8
+  characters. Use the editor tool (Edit) or a UTF-8-aware tool (`perl -CSD -Mutf8 -pi`), and check `git diff --stat`
+  that only the intended lines changed.
