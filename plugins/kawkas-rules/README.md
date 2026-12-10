@@ -135,9 +135,9 @@ with a `SKILL.md`.
 
 A second, separate plugin: a **safe Windows 10/11 disk cleanup** (`windows-disk-cleanup` skill). Claude scans the disk
 read-only, explains what takes the space, asks which groups to clean and which peripherals you use, and then a script
-removes only what you approved, asking yes/no at every step; afterwards Claude checks the log. Details:
-[plugins/kawkas-cleanup](plugins/kawkas-cleanup/README.md) (current version 1.0.1: safety fixes after a code review,
-new icon).
+removes only what you approved, asking yes/no at every step; afterwards Claude checks the log. It has its own
+repository, with details: [kawkajakub/kawkas-cleanup](https://github.com/kawkajakub/kawkas-cleanup) (current version
+1.0.1: safety fixes after a code review, new icon).
 ```
 claude plugin install kawkas-cleanup@kawkas-rules
 ```
