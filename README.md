@@ -151,7 +151,7 @@ claude plugin install kawkas-cleanup@kawkas-rules
 <img src="https://raw.githubusercontent.com/kawkajakub/kawkas-flock/main/.claude-plugin/icon.png" width="96" alt="Kawka's Flock icon: three pixel-art jackdaws on a wire">
 
 A third, separate plugin (*Stadko kawek*): a side pane with a **flock of pixel-art jackdaws in costumes**, one per
-subagent, with each agent's task, progress bar, tokens, estimated cost and time. Details:
+subagent, with each agent's task, progress bar, tokens, estimated cost and time. It opens at the start of every session. Details:
 [kawkajakub/kawkas-flock](https://github.com/kawkajakub/kawkas-flock).
 ```
 claude plugin install kawkas-flock@kawkas-rules

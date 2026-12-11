@@ -30,8 +30,8 @@
         "source": "github",
         "repo": "kawkajakub/kawkas-flock"
       },
-      "description": "Kawka's Flock (Stadko kawek) for Claude Code: a side pane with a flock of pixel-art jackdaws in costumes, one per subagent, with each agent's task, steps, tokens, estimated cost and time.",
-      "version": "0.3.2",
+      "description": "Kawka's Flock (Stadko kawek) for Claude Code: a side pane with a flock of pixel-art jackdaws in costumes, one per subagent, with each agent's task, steps, tokens, estimated cost and time. It opens at the start of every session.",
+      "version": "0.4.0",
       "category": "mod"
     }
   ]
