@@ -146,6 +146,17 @@ repository, with details: [kawkajakub/kawkas-cleanup](https://github.com/kawkaja
 claude plugin install kawkas-cleanup@kawkas-rules
 ```
 
+## Also in this marketplace: Kawka's Flock
+
+<img src="https://raw.githubusercontent.com/kawkajakub/kawkas-flock/main/.claude-plugin/icon.png" width="96" alt="Kawka's Flock icon: three pixel-art jackdaws on a wire">
+
+A third, separate plugin (*Stadko kawek*): a side pane with a **flock of pixel-art jackdaws in costumes**, one per
+subagent, with each agent's task, progress bar, tokens, estimated cost and time. Details:
+[kawkajakub/kawkas-flock](https://github.com/kawkajakub/kawkas-flock).
+```
+claude plugin install kawkas-flock@kawkas-rules
+```
+
 ## Roadmap
 - [x] Rules as skills: task-routing, plain-language, ask-before-spending, facts-with-sources
 - [x] `/task-plan` command
@@ -155,6 +166,7 @@ claude plugin install kawkas-cleanup@kawkas-rules
 - [x] Plugin icon (a jackdaw — "kawka" in Polish; drawn by `make_icon.py`, option A)
 - [x] GitHub repository: install and update with one command
 - [x] Second plugin: Kawka's Cleanup (safe Windows disk cleanup)
+- [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
 - 1.17.0 — task-routing: an agent started for a planned task gets the task's title as its description, so progress views can match them.

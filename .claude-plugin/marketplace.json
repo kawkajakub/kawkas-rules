@@ -4,7 +4,7 @@
     "name": "Kawka"
   },
   "metadata": {
-    "description": "Kawka's plugins for Claude Code: personal working rules for every project, and a safe Windows disk cleanup."
+    "description": "Kawka's plugins for Claude Code: personal working rules for every project, a safe Windows disk cleanup, and a flock of jackdaws that shows your subagents."
   },
   "plugins": [
     {
@@ -23,6 +23,16 @@
       "description": "Kawka's Cleanup for Claude Code: a safe Windows 10/11 disk cleanup. A read-only scan, an analysis, a plan built from your answers, cleanup with a yes/no at every step, and a check of the log afterwards.",
       "version": "1.0.1",
       "category": "skill"
+    },
+    {
+      "name": "kawkas-flock",
+      "source": {
+        "source": "github",
+        "repo": "kawkajakub/kawkas-flock"
+      },
+      "description": "Kawka's Flock (Stadko kawek) for Claude Code: a side pane with a flock of pixel-art jackdaws in costumes, one per subagent, with each agent's task, steps, tokens, estimated cost and time.",
+      "version": "0.3.1",
+      "category": "mod"
     }
   ]
 }
