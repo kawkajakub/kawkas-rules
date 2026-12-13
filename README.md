@@ -169,6 +169,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.18.0 — task-routing: the agents panel is Kawka's Flock (`/kawki`), always on; other agent panels and orchestrators (savvy-progress, savvy-flow) are not used and the user is told to disable them; if Flock is off or its panel is missing, say so.
 - 1.17.0 — task-routing: an agent started for a planned task gets the task's title as its description, so progress views can match them.
 - 1.16.0 — task-routing: safe parallel work — commit only your own files, independent security review for input-handling features, separate hosts and ports for parallel browser checks (and stopping leftover servers), no `sed -i` edits on Windows.
 - 1.15.0 — task-routing: Fable only where it pays off — foundations of new large modules, Z5 and high-risk decisions; no longer for planning every job with 2+ tasks (overkill for fixes, analyses and status maps).

@@ -23,6 +23,12 @@ It draws the progress bar with the jackdaw above the prompt; it never replaces t
 and the next stage starts, or a new batch begins), report a NEW plan with a new `title` right away, in the same
 message as the first tool call of that stage; never leave the band empty while agents are working (decision of
 10.12.2026, after the band vanished during episode 2 of a film).
+Agents panel (decision of 13.12.2026): the panel is **Kawka's Flock** (`kawkas-flock@kawkas-rules`, "Stadko kawek", command
+`/kawki`); it must be always on and work in every session. Do not enable or use any other agent panel or orchestrator that
+replaces or duplicates it (e.g. `savvy-progress` with `/agents-info`, `savvy-flow` with savvy-light/medium/careful/heavy/
+fable). If such a plugin is enabled (e.g. in `~/.claude/settings.json` → `enabledPlugins`), tell the user and offer to
+disable it. Agents are chosen only by the Z0–Z5 table below. If kawkas-flock is disabled or its panel does not show,
+tell the user.
 
 ## 2. Rate each task's complexity (Z0–Z5)
 Weigh: how much must be read and understood, how uncertain the solution is, what a mistake costs, whether judgement is
