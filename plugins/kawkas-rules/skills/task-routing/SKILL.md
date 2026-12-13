@@ -1,6 +1,6 @@
 ---
 name: task-routing
-description: Kawka's Rules - task routing. The user's standing rule for splitting work into tasks and sizing resources. Load it BEFORE planning any multi-step request, BEFORE starting any subagent (Agent/Task tool) and AFTER each subagent finishes (to log its usage), in every project. It says how to split the work, rate each task's complexity Z0-Z5 and pick who does it (yourself, a resumed agent, a new agent) with which model and effort, adjusted for the account's current usage limits. The user authorised Claude to apply it without asking.
+description: Kawka's Rules - task routing. The user's standing rule for splitting work into tasks and sizing resources. Load it ONCE per session, before the first multi-step plan or the first subagent (Agent/Task tool), in every project; load it again only if its text is no longer in the conversation (e.g. after context compression). It says how to split the work, rate each task's complexity Z0-Z5 and pick who does it (yourself, a resumed agent, a new agent) with which model and effort, adjusted for the account's current usage limits. The user authorised Claude to apply it without asking.
 ---
 
 # Task routing: split the work, size every task, pick the cheapest executor that will get it right
@@ -23,7 +23,8 @@ It draws the progress bar with the jackdaw above the prompt; it never replaces t
 and the next stage starts, or a new batch begins), report a NEW plan with a new `title` right away, in the same
 message as the first tool call of that stage; never leave the band empty while agents are working (decision of
 10.12.2026, after the band vanished during episode 2 of a film).
-Agents panel (decision of 13.12.2026): the panel is **Kawka's Flock** (`kawkas-flock@kawkas-rules`, "Stadko kawek", command
+Agents panel (decision of 13.12.2026): the panel is **Kawka's Flock** (the plugin named `kawkas-flock` from any
+marketplace, e.g. `kawkas-flock@kawkas-flock` or `@kawkas-rules`; check by the name before `@`; "Stadko kawek", command
 `/kawki`); it must be always on and work in every session. Do not enable or use any other agent panel or orchestrator that
 replaces or duplicates it (e.g. `savvy-progress` with `/agents-info`, `savvy-flow` with savvy-light/medium/careful/heavy/
 fable). If such a plugin is enabled (e.g. in `~/.claude/settings.json` → `enabledPlugins`), tell the user and offer to
@@ -107,7 +108,8 @@ the main conversation splits it, reviews it and reports. So:
 ## 5. Log every agent run (usage log)
 So the thresholds above can be tuned later, append ONE line per finished subagent run to the usage log
 `~/.claude/kawkas-rules/usage-log.csv`, as soon as you have judged its result. Do it silently (no message to the user
-about it); never log Z0 work you did yourself.
+about it); never log Z0 work you did yourself. Log from the rules you already loaded this session: do not load this
+skill again just to write the line (decision of 13.12.2026: each load re-sends about 4k tokens).
 
 Columns (comma-separated, no quotes):
 `date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outcome`
