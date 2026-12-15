@@ -14,6 +14,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 | `plain-language` | before every message to the user | Replies in the user's language, short and simple, for a non-developer; honest about what was and wasn't checked. |
 | `ask-before-spending` | before paid generations/APIs, downloads, installs, purchases | Quotes the cost (credits, size, source) and waits for a clear yes; prefers free options. |
 | `facts-with-sources` | before writing or checking factual content | Every claim gets a source the user can open (two for the key ones); disputed claims are marked or cut; media licences are recorded. |
+| `visual-design` | before designing or changing how anything looks or moves | Uses the installed design skills every time, reads the project's design notes, keeps motion purposeful, and writes down what the user's references taught us. |
 
 | Command | What it does |
 |---|---|
@@ -132,7 +133,7 @@ six cases of that time): all pass with the plugin; without it the four rule case
    ## Kawka's Rules
    Once per session, before the first multi-step plan or the first subagent, load the skill
    `kawkas-rules:task-routing` and apply it in full; load it again only if its text is gone from the conversation. The plugin's other rules always apply too: load
-   `plain-language`, `ask-before-spending` and `facts-with-sources` when they fit.
+   `plain-language`, `ask-before-spending`, `facts-with-sources` and `visual-design` when they fit.
    ```
 
 Updates: `claude plugin marketplace update kawkas-rules` fetches the latest version from GitHub (or turn on automatic
@@ -169,7 +170,7 @@ claude plugin install kawkas-flock@kawkas-rules
 ```
 
 ## Roadmap
-- [x] Rules as skills: task-routing, plain-language, ask-before-spending, facts-with-sources
+- [x] Rules as skills: task-routing, plain-language, ask-before-spending, facts-with-sources, visual-design
 - [x] `/task-plan` command
 - [x] `/limits` command: usage level and time to reset in one line
 - [x] Usage log: what each agent used vs. its complexity rating, to tune the thresholds (`/usage-report`)
@@ -180,6 +181,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.21.0 — new rule `visual-design`: before any visual work load the installed design skills and the project's design notes (agents too); motion only where it explains something; takeaways from the user's references are written down the same day.
 - 1.20.0 — task-routing: exact wording or a value given by the user is Z0, not a creative task; how to start an agent (built-in type, model and effort always from the table); step 0: check the usage limits before splitting, with a reminder from the progress band at every new plan; a workflow or ultracode mode the user switched on counts as an explicit request, its agents follow the table and it gets one log line; repeated text removed. `/usage-report`: second rounds count as fixes, empty tokens and models other than the table's are reported, workflows are kept out of the averages. Two new test cases. Both READMEs corrected and made the same; marketplace: Kawka's Cleanup 1.1.0.
 - 1.19.0 — task-routing: load the skill once per session (and again only after context compression), log agents without reloading it; Kawka's Flock is checked by the plugin name `kawkas-flock` from any marketplace. The user's CLAUDE.md gives the exact commands to refresh the installed plugin and to check its version.
 - 1.18.0 — task-routing: the agents panel is Kawka's Flock (`/kawki`), always on; other agent panels and orchestrators (savvy-progress, savvy-flow) are not used and the user is told to disable them; if Flock is off or its panel is missing, say so.
