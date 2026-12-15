@@ -14,6 +14,8 @@ const LEVELS: readonly string[] = ['Z0', 'Z1', 'Z2', 'Z3', 'Z4', 'Z5']
 // What a call may ask the band to draw is bounded here: the schema is advice to the model, not a check.
 const MAX_TASKS = 50
 const MAX_TITLE = 120
+// Added to the tool's answer when a new plan is reported (step 0 of the task-routing skill).
+const LIMITS_REMINDER = ' (new plan: if you have not checked the usage limits yet, do it before starting agents - task-routing, section 3)'
 
 const YELLOW = '#F4C44E'
 const BAR = '#E2A92B'
@@ -256,8 +258,12 @@ export const register: Register = (on) => {
     // The plan belongs to the main session: a subagent's call changes nothing.
     if (e.agentId) return { result: 'ignored: only the main session reports the plan' }
     const input = e as unknown as ProgressInput
-    const next = await update($, plan, prev => merge(prev, input))
-    return { result: `ok: ${next ? label(next) : ''}` }
+    let isNew = false
+    const next = await update($, plan, prev => {
+      isNew = isNewPlan(prev, input) && !!input.tasks?.length && !input.finished
+      return merge(prev, input)
+    })
+    return { result: `ok: ${next ? label(next) : ''}${isNew ? LIMITS_REMINDER : ''}` }
   })
 
   // Running subagents: a small pulsing dot on the icon while any is at work.

@@ -3,14 +3,14 @@
 # Kawka's Rules
 
 A Claude Code plugin with one person's standing rules for working with Claude — in every project, on every computer.
-Each rule is a small skill that Claude loads by itself when it fits the work; one slash command shows the task plan on
-demand. No servers and no network access: instructions, one local log file and a small progress band (see below).
+Each rule is a small skill that Claude loads by itself when it fits the work; three slash commands show the task plan,
+the usage limits and a usage report on demand. No servers and no network access: instructions, one local log file and a small progress band (see below).
 
 ## What's inside
 
 | Rule (skill) | When Claude uses it | What it does |
 |---|---|---|
-| `task-routing` | before planning a multi-step request, before starting any subagent and after each one finishes | Splits the work into tasks, rates each task's complexity Z0–Z5 and gives it the cheapest executor that will get it right (itself, a resumed agent or a new agent, with a model and effort level); steps down when usage limits run high; logs what every agent used. |
+| `task-routing` | once per session, before the first multi-step plan or the first subagent | Splits the work into tasks, rates each task's complexity Z0–Z5 and gives it the cheapest executor that will get it right (itself, a resumed agent or a new agent, with a model and effort level); checks the usage limits first and asks before bigger tasks when they run high (never a cheaper model because of them); logs what every agent used. |
 | `plain-language` | before every message to the user | Replies in the user's language, short and simple, for a non-developer; honest about what was and wasn't checked. |
 | `ask-before-spending` | before paid generations/APIs, downloads, installs, purchases | Quotes the cost (credits, size, source) and waits for a clear yes; prefers free options. |
 | `facts-with-sources` | before writing or checking factual content | Every claim gets a source the user can open (two for the key ones); disputed claims are marked or cut; media licences are recorded. |
@@ -19,26 +19,28 @@ demand. No servers and no network access: instructions, one local log file and a
 |---|---|
 | `/task-plan [request]` | Shows how the request splits into tasks, each task's complexity and the model/effort it would get, and the current usage level — without starting any work. |
 | `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / red), when they reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
-| `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes, plus 1–3 concrete suggestions for moving the thresholds. Read-only. |
+| `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes (every task with a second round counts), the rows with missing tokens or with a model other than the table's, and 1–3 concrete suggestions for moving the thresholds. Workflows are shown separately. Read-only. |
 
 **Progress band.** When Claude splits a request into two or more tasks, a row appears above the prompt: a pixel-art
 jackdaw that hops and steps left and right while the work is in progress and, when the job is done, pops forward and
 opens its beak three times like a cuckoo-clock bird before standing still; the
 job's title, a pixel progress bar and "done/total · Z-level of the current task" (e.g. `2/5 · Z3`); a green dot
 pulses on the icon while a subagent is at work, and ✕ hides the row. Claude feeds it through the plugin's `progress`
-tool (`hooks/band.tsx`, a Claude Code hooks module). When work continues after a stage is done, Claude starts a new plan in the band at once, so it
+tool (`hooks/band.tsx`, a Claude Code hooks module), which answers every new plan with a reminder to check the usage
+limits. When work continues after a stage is done, Claude starts a new plan in the band at once, so it
 never stays empty while agents work. The desktop app draws it as a graphic, the terminal as a text bar.
 
 ## How task routing works
 
-1. **Split** the request into tasks, each with one checkable result. Independent tasks may run in parallel (each with
+1. **Check the usage limits** before larger work (see 3), then **split** the request into tasks, each with one
+   checkable result. Independent tasks may run in parallel (each with
    its own files); dependent ones run in order.
 2. **Rate** each task's complexity — how much must be read, how uncertain the solution is, what a mistake costs,
    whether judgement is needed, how many steps:
 
    | Complexity | Example | Executor | Model / effort |
    |---|---|---|---|
-   | Z0 trivial | change one value in a file already open in the conversation | Claude itself | — |
+   | Z0 trivial | change one value in a file already open in the conversation, put in a word the user gave | Claude itself | — |
    | Z1 mechanical | renames, conversions, run the tests and report | agent | Haiku low (Sonnet low if code must be read) |
    | Z2 simple | gather facts on the web, a small script, a checklist review | agent | Sonnet medium |
    | Z3 medium | a feature across a few files with a clear spec, a refactor, every creative task | agent | Opus medium |
@@ -51,7 +53,11 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
 
    **Every creative task** (names, logos, banners, thumbnails, visual style, scripts, jokes, sound choices, judging
    what is catchy) is Z3 — an Opus medium agent, whatever its size, never a cheaper model and never done in the main
-   conversation.
+   conversation. Putting in the exact wording or value the user gave is not creative: that is Z0 (Z1 when it is a rename across many files).
+
+   **Agents** are started as the built-in general-purpose type (Explore for read-only searching), always with the
+   model and effort from the table; agent types from other plugins are not used. A workflow (many agents at once) runs
+   only when the user asks for it or has switched that mode on, and its agents follow the same table.
 
    A fix in code that an agent built goes back to **that agent** (it already knows the code). A task that proves harder
    than rated moves up **one** level. Never `max`/`xhigh` unless asked; skills that name a model for a step win.
@@ -63,7 +69,8 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    After a finished batch in a long conversation (over 70 % of the context window) Claude writes a hand-over note and suggests a new
    session; pages are checked as text first and screenshots only where the look matters; big browser checks (8+ screens)
    go to a Sonnet agent with a checklist; agent briefs point at exact files and lines. The review of every agent's diff,
-. **Safe parallel work**: commit only your own files when others work in the same folder; a fresh agent reviews
+   the tests and a look at the result are never skipped.
+5. **Safe parallel work**: commit only your own files when others work in the same folder; a fresh agent reviews
    security before committing anything that takes outside input (e-mail, forms, API, files); parallel browser checks
    use separate host names and ports, and leftover test servers are stopped; on Windows, no `sed -i` edits (line endings,
    UTF-8).
@@ -81,7 +88,8 @@ date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outc
 2026-12-09 14:41,my-shop,contact form tests,Z2,2,sonnet,medium,9800,6,52,accepted
 ```
 
-`outcome` is `accepted`, `fixes` (sent back or repaired) or `failed`; `round` counts the fix runs of one task. Only
+`outcome` is `accepted`, `fixes` (sent back or repaired) or `failed`; `round` counts the runs of one task (2 and up are
+fixes or retries). A workflow gets one line for all its agents, with `workflow` in the task and `mixed` as the model. Only
 the project folder's name is stored, never its path or any file content. Run `/usage-report` (optionally
 `/usage-report 30` for the last 30 days, or `/usage-report my-shop`) to see, per level, the average cost and the fix
 rate, with suggestions such as "Z2 on Sonnet medium needed fixes 40 % of the time: consider Opus medium". You then edit
@@ -94,16 +102,18 @@ missing — fine for averages. (A desktop-app hook could record tokens automatic
 complexity rating or whether the result was accepted, and it would not run in the terminal.)
 
 ## Tests
-`plugins/kawkas-rules/evals/` holds six automated cases for `claude plugin eval`: each rule must load when its kind of
+`plugins/kawkas-rules/evals/` holds eight automated cases for `claude plugin eval`: each rule must load when its kind of
 request comes in (a multi-step plan, a non-developer's question in Polish, a 4 GB download and an install, facts for a
-history video), task-routing must NOT load for a one-line question, and `/usage-report` must not invent numbers when
-there is no log. Run them from the plugin folder:
+history video), task-routing must NOT load for a one-line question, a word the user gave must be put in without an
+agent, a request with several tasks must be reported to the progress band, and `/usage-report` must not invent numbers
+when there is no log. Run them from the plugin folder after every change to the rules (the flag lets the progress case
+call the plugin's own tool):
 ```
-claude plugin eval . --no-publish
+claude plugin eval . --no-publish --allow-tools mcp__kawkas-rules__progress
 ```
 Each case runs twice with the plugin and twice without it (to show the difference) and costs a few cents of usage;
-the whole suite takes about two minutes. Results go to `evals/results/` (not shipped). Last run (1.5.0): all six
-cases pass with the plugin; without it the four rule cases score 0.
+the whole suite takes about two minutes. Results go to `evals/results/` (not shipped). Last run (1.5.0, the
+six cases of that time): all pass with the plugin; without it the four rule cases score 0.
 
 ## Install
 
@@ -120,8 +130,8 @@ cases pass with the plugin; without it the four rule cases score 0.
    standing instruction in every project:
    ```
    ## Kawka's Rules
-   Before planning multi-step work, before starting any subagent and after it finishes, load the skill
-   `kawkas-rules:task-routing` and apply it in full. The plugin's other rules always apply too: load
+   Once per session, before the first multi-step plan or the first subagent, load the skill
+   `kawkas-rules:task-routing` and apply it in full; load it again only if its text is gone from the conversation. The plugin's other rules always apply too: load
    `plain-language`, `ask-before-spending` and `facts-with-sources` when they fit.
    ```
 
@@ -141,9 +151,21 @@ A second, separate plugin: a **safe Windows 10/11 disk cleanup** (`windows-disk-
 read-only, explains what takes the space, asks which groups to clean and which peripherals you use, and then a script
 removes only what you approved, asking yes/no at every step; afterwards Claude checks the log. It has its own
 repository, with details: [kawkajakub/kawkas-cleanup](https://github.com/kawkajakub/kawkas-cleanup) (current version
-1.0.1: safety fixes after a code review, new icon).
+1.1.0: the script cleans only a short list of known places and refuses everything else).
 ```
 claude plugin install kawkas-cleanup@kawkas-rules
+```
+
+## Also in this marketplace: Kawka's Flock
+
+<img src="https://raw.githubusercontent.com/kawkajakub/kawkas-flock/main/.claude-plugin/icon.png" width="96" alt="Kawka's Flock icon: three pixel-art jackdaws on a wire">
+
+A third, separate plugin (*Stadko kawek*): a side pane with a **flock of pixel-art jackdaws in costumes**, one per
+subagent, with each agent's task, progress bar, tokens, estimated cost and time. It opens at the start of every session
+and is the only agents panel that task-routing uses. Details:
+[kawkajakub/kawkas-flock](https://github.com/kawkajakub/kawkas-flock).
+```
+claude plugin install kawkas-flock@kawkas-rules
 ```
 
 ## Roadmap
@@ -155,8 +177,10 @@ claude plugin install kawkas-cleanup@kawkas-rules
 - [x] Plugin icon (a jackdaw — "kawka" in Polish; drawn by `make_icon.py`, option A)
 - [x] GitHub repository: install and update with one command
 - [x] Second plugin: Kawka's Cleanup (safe Windows disk cleanup)
+- [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.20.0 — task-routing: exact wording or a value given by the user is Z0, not a creative task; how to start an agent (built-in type, model and effort always from the table); step 0: check the usage limits before splitting, with a reminder from the progress band at every new plan; a workflow or ultracode mode the user switched on counts as an explicit request, its agents follow the table and it gets one log line; repeated text removed. `/usage-report`: second rounds count as fixes, empty tokens and models other than the table's are reported, workflows are kept out of the averages. Two new test cases. Both READMEs corrected and made the same; marketplace: Kawka's Cleanup 1.1.0.
 - 1.19.0 — task-routing: load the skill once per session (and again only after context compression), log agents without reloading it; Kawka's Flock is checked by the plugin name `kawkas-flock` from any marketplace. The user's CLAUDE.md gives the exact commands to refresh the installed plugin and to check its version.
 - 1.18.0 — task-routing: the agents panel is Kawka's Flock (`/kawki`), always on; other agent panels and orchestrators (savvy-progress, savvy-flow) are not used and the user is told to disable them; if Flock is off or its panel is missing, say so.
 - 1.17.0 — task-routing: an agent started for a planned task gets the task's title as its description, so progress views can match them.
@@ -190,17 +214,21 @@ claude plugin install kawkas-cleanup@kawkas-rules
 
 ### Po polsku, w skrócie
 Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności (model i wysiłek
-dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie; poziomu nigdy nie obniża się z powodu zużycia limitów), prosty język
-(Fable tylko tam, gdzie się opłaca: fundamenty nowych dużych modułów, zadania Z5 i decyzje wysokiego ryzyka),
-pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
+dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie, ale wpisanie
+dokładnie podanego słowa lub wartości to Z0, bez agenta; Fable tylko tam, gdzie się opłaca: fundamenty nowych dużych
+modułów, zadania Z5 i decyzje wysokiego ryzyka). Przed podziałem większej pracy Claude sprawdza limity; poziomu zadania
+nigdy nie obniża z powodu ich zużycia, tylko pyta przed większymi zadaniami. Workflow (wielu agentów naraz) tylko na
+prośbę albo gdy ten tryb jest włączony przez użytkownika. Pozostałe zasady: prosty język, pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
 startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/czerwony). Po każdym agencie
 Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy
-trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Sześć testów
-automatycznych (`claude plugin eval .` w folderze wtyczki) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
+trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Osiem testów
+automatycznych (pełna komenda w sekcji Tests) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
 Oszczędzanie tokenów: po zakończonej partii pracy, gdy rozmowa zajmuje ponad 70 % pamięci, Claude proponuje nową sesję, strony sprawdza najpierw
 jako tekst, duże sprawdzanie w przeglądarce zleca agentowi na Sonnecie, ale zawsze sam przegląda wynik agenta. Przy pracy równoległej: commit tylko własnych plików, niezależny przegląd bezpieczeństwa przed commitem funkcji przyjmujących dane z zewnątrz, osobne adresy dla agentów sprawdzających w przeglądarce, na Windowsie bez `sed -i`. Ikona: kawka. Gdy praca ma 2 lub więcej zadań, nad polem promptu pojawia się pasek postępu z kawką
 (np. `2/5 · Z3`), która w trakcie pracy podskakuje i drepcze w lewo i prawo, a na koniec, jak kukułka z zegara, trzy razy
-otwiera dziób. Gdy praca idzie dalej po zakończonym etapie, od razu pojawia się nowy plan, więc pasek nie znika, gdy pracują agenci. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
+otwiera dziób. Gdy praca idzie dalej po zakończonym etapie, od razu pojawia się nowy plan, więc pasek nie znika, gdy pracują agenci. Panel agentów to
+osobna wtyczka Stadko kawek (`/kawki`), zawsze włączona; agent dostaje w opisie tytuł swojego zadania z planu, więc
+panel i pasek wiedzą, co robi. Instalacja na nowym komputerze: zainstaluj Claude Code, potem
 `claude plugin marketplace add kawkajakub/kawkas-rules` i `claude plugin install kawkas-rules@kawkas-rules`. Dla pewności, że zasady
 zawsze się wczytają, dopisz do globalnego `~/.claude/CLAUDE.md` linijki z punktu 4 instrukcji instalacji.
 License: MIT.
