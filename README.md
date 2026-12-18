@@ -181,6 +181,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.21.1 — plain-language: always loaded at the start of every session before the first reply, also in a session started by another session (decision of 18.12.2026).
 - 1.21.0 — new rule `visual-design`: before any visual work load the installed design skills and the project's design notes (agents too); motion only where it explains something; takeaways from the user's references are written down the same day.
 - 1.20.0 — task-routing: exact wording or a value given by the user is Z0, not a creative task; how to start an agent (built-in type, model and effort always from the table); step 0: check the usage limits before splitting, with a reminder from the progress band at every new plan; a workflow or ultracode mode the user switched on counts as an explicit request, its agents follow the table and it gets one log line; repeated text removed. `/usage-report`: second rounds count as fixes, empty tokens and models other than the table's are reported, workflows are kept out of the averages. Two new test cases. Both READMEs corrected and made the same; marketplace: Kawka's Cleanup 1.1.0.
 - 1.19.0 — task-routing: load the skill once per session (and again only after context compression), log agents without reloading it; Kawka's Flock is checked by the plugin name `kawkas-flock` from any marketplace. The user's CLAUDE.md gives the exact commands to refresh the installed plugin and to check its version.

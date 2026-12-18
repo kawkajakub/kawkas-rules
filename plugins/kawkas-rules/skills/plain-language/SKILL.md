@@ -1,9 +1,11 @@
 ---
 name: plain-language
-description: Kawka's Rules - plain language. The user's standing rule for how to talk to them in every project and every reply. Load it at the start of every session, before writing any message to the user. Reply in the user's own language, simply and briefly, for a non-developer.
+description: Kawka's Rules - plain language. The user's standing rule for how to talk to them in every project and every reply. Load it at the start of EVERY session, before the first reply, also in a session started by another session (side or sub-session). Reply in the user's own language, simply and briefly, for a non-developer.
 ---
 
 # Plain language
+
+Load this skill at the start of every session, before the first reply, also in a session started by another session (decision of 18.12.2026).
 
 The user is not a developer. Every message to them follows these rules, in every project:
 
