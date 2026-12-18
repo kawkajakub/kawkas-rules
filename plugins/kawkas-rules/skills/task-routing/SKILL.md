@@ -91,7 +91,7 @@ The main conversation is the most expensive place to work: every step re-sends i
 the main conversation splits it, reviews it and reports. So:
 - **Fresh session for the next batch.** When a batch of work is finished and the conversation already uses more than
   70 % of its context window (decision of 10.12.2026; prompt caching makes rereading the history cheap, and the
-  conversation's knowledge is worth keeping), do not start another large batch in it: write a short hand-over note
+  conversation's knowledge is worth keeping), do not start another large batch in it: write a short hand-over note with `/handoff`
   (what is done, what is next, where the files and decisions are) into the project's docs or the shared notes folder,
   and suggest continuing in a new session. A new, unrelated topic goes to a new session whatever the percentage. Never
   in the middle of work: the batch in progress is always finished here.

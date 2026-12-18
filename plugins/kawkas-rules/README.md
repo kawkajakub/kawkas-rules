@@ -21,6 +21,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 | `/task-plan [request]` | Shows how the request splits into tasks, each task's complexity and the model/effort it would get, and the current usage level — without starting any work. |
 | `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / red), when they reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
 | `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes (every task with a second round counts), the rows with missing tokens or with a model other than the table's, and 1–3 concrete suggestions for moving the thresholds. Workflows are shown separately. Read-only. |
+| `/handoff [focus]` | Writes a short hand-over note (goal, done, next steps, decisions, open questions, key files, what was not verified) to the project's `docs` folder or `.claude/handoff/`, and gives the exact line to type in a fresh session. Use it instead of compressing a long conversation. Edits nothing else. Idea adapted from [simplybychris/handoff-skill](https://github.com/simplybychris/handoff-skill) (MIT). |
 
 **Progress band.** When Claude splits a request into two or more tasks, a row appears above the prompt: a pixel-art
 jackdaw that hops and steps left and right while the work is in progress and, when the job is done, pops forward and
@@ -181,6 +182,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.22.0 — new command `/handoff`: writes a short hand-over note for a fresh session and gives the line to type there; task-routing now points to it in "Fresh session for the next batch" (thresholds unchanged). Idea adapted from simplybychris/handoff-skill (MIT).
 - 1.21.1 — plain-language: always loaded at the start of every session before the first reply, also in a session started by another session (decision of 18.12.2026).
 - 1.21.0 — new rule `visual-design`: before any visual work load the installed design skills and the project's design notes (agents too); motion only where it explains something; takeaways from the user's references are written down the same day.
 - 1.20.0 — task-routing: exact wording or a value given by the user is Z0, not a creative task; how to start an agent (built-in type, model and effort always from the table); step 0: check the usage limits before splitting, with a reminder from the progress band at every new plan; a workflow or ultracode mode the user switched on counts as an explicit request, its agents follow the table and it gets one log line; repeated text removed. `/usage-report`: second rounds count as fixes, empty tokens and models other than the table's are reported, workflows are kept out of the averages. Two new test cases. Both READMEs corrected and made the same; marketplace: Kawka's Cleanup 1.1.0.
