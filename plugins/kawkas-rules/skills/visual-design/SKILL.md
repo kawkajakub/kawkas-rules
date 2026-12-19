@@ -10,11 +10,29 @@ The user installed design skills on purpose and expects them to be used every ti
 ## 1. Before the first visual change
 - Read the project's own design notes first (e.g. `docs/wyglad-i-ruch.md`, a design system, earlier decisions). What the
   user already decided, and the product's brand, win over any skill.
-- Load the design skills that fit and are on this session's list:
-  - building or reshaping a screen: `frontend-design:frontend-design`;
-  - a company website or landing page: also `anti-slop-website-design:anti-slop-website-design`;
-  - charts, meters, stat tiles: `dataviz`;
-  - reviewing the result: `design:design-critique`, `design:accessibility-review`; button and message wording: `design:ux-copy`.
+- Load the skill(s) for the job from this table, at most two per job, and only those on this session's list
+  (decision of 19.12.2026):
+
+  | Job | Skill to load |
+  |---|---|
+  | Small web page or one screen | `frontend-design:frontend-design` |
+  | Company website or landing page | `frontend-design:frontend-design` + `anti-slop-website-design:anti-slop-website-design` |
+  | Larger website or web app, or lifting a finished page to a high standard | `impeccable:impeccable` (its `audit`, `critique`, `polish` commands) |
+  | Dashboard, chart, meter, stat tile | `dataviz` + `frontend-design:frontend-design` |
+  | Side panel or bar in Claude Code | `plugin-authoring` + `dataviz` |
+  | Promo image for a company | `obrazy-promocyjne-ai:obrazy-promocyjne-ai` |
+  | Thumbnail, channel banner, icon | no skill fits: follow the project's notes, then check it small (about 200 px wide) |
+  | Reviewing a finished look | `ui-design-review:ui-review`, then `ui-design-review:ui-polish` for the fixes the user picks |
+  | Accessibility of a public page | `design:accessibility-review` |
+  | Wording of buttons and messages | `design:ux-copy` |
+
+- Building and reviewing are separate jobs: load a review skill only once there is a rendered result.
+- Impeccable: the user wants it used whenever it helps, without being asked; choose it yourself for web pages. Its
+  automatic checks stay on for web projects. In a project that is not a website (films, scripts) and where they get in
+  the way, switch them off for that project only (`impeccable hooks off`), and tell the user.
+- When a skill disagrees with this file or the project's notes, these win. In particular: no new library, paid image
+  generation or extra design files (`PRODUCT.md`, `DESIGN.md`) without asking; a pure black `#000` theme stays black.
+- Do not load `design-skills:*` by default: the shorter skills above cover the same ground.
 - Agents can't see this conversation: name the skills in the brief and tell the agent to load them, and give it the
   project's design notes. Visual work is creative, so `task-routing` applies (Z3).
 - Tell the user in one line which skills were used.

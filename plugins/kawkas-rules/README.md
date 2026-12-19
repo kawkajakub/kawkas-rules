@@ -14,7 +14,8 @@ the usage limits and a usage report on demand. No servers and no network access:
 | `plain-language` | before every message to the user | Replies in the user's language, short and simple, for a non-developer; honest about what was and wasn't checked, with evidence before "done"; offers to save the user's corrections as standing rules. |
 | `ask-before-spending` | before paid generations/APIs, downloads, installs, purchases | Quotes the cost (credits, size, source) and waits for a clear yes; prefers free options. |
 | `facts-with-sources` | before writing or checking factual content | Every claim gets a source the user can open (two for the key ones); disputed claims are marked or cut; media licences are recorded. |
-| `visual-design` | before designing or changing how anything looks or moves | Uses the installed design skills every time, reads the project's design notes, keeps motion purposeful, and writes down what the user's references taught us. |
+| `visual-design` | before designing or changing how anything looks or moves | Picks the installed design skill for the job from a table, reads the project's design notes, keeps motion purposeful, and writes down what the user's references taught us. |
+| `natural-writing` | before handing over an English or Polish text to be published or sent | Checks it against a short list of phrases that make a text sound like AI wrote it (separate lists for English and Polish) and rewrites the clusters; never changes facts, quotes or the user's own style. |
 
 | Command | What it does |
 |---|---|
@@ -134,7 +135,8 @@ six cases of that time): all pass with the plugin; without it the four rule case
    ## Kawka's Rules
    Once per session, before the first multi-step plan or the first subagent, load the skill
    `kawkas-rules:task-routing` and apply it in full; load it again only if its text is gone from the conversation. The plugin's other rules always apply too: load
-   `plain-language`, `ask-before-spending`, `facts-with-sources` and `visual-design` when they fit.
+   `plain-language`, `ask-before-spending`, `facts-with-sources`, `visual-design` and
+   `natural-writing` when they fit.
    ```
 
 Updates: `claude plugin marketplace update kawkas-rules` fetches the latest version from GitHub (or turn on automatic
@@ -171,7 +173,7 @@ claude plugin install kawkas-flock@kawkas-rules
 ```
 
 ## Roadmap
-- [x] Rules as skills: task-routing, plain-language, ask-before-spending, facts-with-sources, visual-design
+- [x] Rules as skills: task-routing, plain-language, ask-before-spending, facts-with-sources, visual-design, natural-writing
 - [x] `/task-plan` command
 - [x] `/limits` command: usage level and time to reset in one line
 - [x] Usage log: what each agent used vs. its complexity rating, to tune the thresholds (`/usage-report`)
@@ -182,6 +184,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.25.0 — new rule `natural-writing`: before a text is published or sent, check it against a short list of phrases that make it sound like AI wrote it, 15 patterns for English and a separate 15 for Polish (one hit is a coincidence, a cluster is the problem; a style aid, not a detector; English list chosen from [AI Slop Detector](https://github.com/FeedHive/ai-slop-detector), MIT). visual-design: a table "job -> skill to load", at most two per job; Impeccable is chosen for larger web pages without asking, its automatic checks switched off only in projects that are not websites (decision of 19.12.2026).
 - 1.24.0 — `/limits` adds a forecast for the 5-hour window on its second line ("w tym tempie limit 5 h skończy się za ok. X" or "wystarczy do resetu"; nothing in the first 30 minutes). task-routing: after a break of over an hour in a conversation above 50 % of context, offers `/handoff` once before new work (decision of 19.12.2026; other thresholds unchanged).
 - 1.23.0 — plain-language: corrections become standing rules (ask once, then change the plugin); evidence before "done". task-routing: plan file (`docs/PLAN.md` or `.claude/handoff/PLAN.md`) for jobs over 5 steps (decision of 19.12.2026; thresholds unchanged).
 - 1.22.0 — new command `/handoff`: writes a short hand-over note for a fresh session and gives the line to type there; task-routing now points to it in "Fresh session for the next batch" (thresholds unchanged). Idea adapted from simplybychris/handoff-skill (MIT).
