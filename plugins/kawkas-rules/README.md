@@ -11,7 +11,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 | Rule (skill) | When Claude uses it | What it does |
 |---|---|---|
 | `task-routing` | once per session, before the first multi-step plan or the first subagent | Splits the work into tasks, rates each task's complexity Z0–Z5 and gives it the cheapest executor that will get it right (itself, a resumed agent or a new agent, with a model and effort level); checks the usage limits first and asks before bigger tasks when they run high (never a cheaper model because of them); logs what every agent used. |
-| `plain-language` | before every message to the user | Replies in the user's language, short and simple, for a non-developer; honest about what was and wasn't checked. |
+| `plain-language` | before every message to the user | Replies in the user's language, short and simple, for a non-developer; honest about what was and wasn't checked, with evidence before "done"; offers to save the user's corrections as standing rules. |
 | `ask-before-spending` | before paid generations/APIs, downloads, installs, purchases | Quotes the cost (credits, size, source) and waits for a clear yes; prefers free options. |
 | `facts-with-sources` | before writing or checking factual content | Every claim gets a source the user can open (two for the key ones); disputed claims are marked or cut; media licences are recorded. |
 | `visual-design` | before designing or changing how anything looks or moves | Uses the installed design skills every time, reads the project's design notes, keeps motion purposeful, and writes down what the user's references taught us. |
@@ -182,6 +182,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.23.0 — plain-language: corrections become standing rules (ask once, then change the plugin); evidence before "done". task-routing: plan file (`docs/PLAN.md` or `.claude/handoff/PLAN.md`) for jobs over 5 steps (decision of 19.12.2026; thresholds unchanged).
 - 1.22.0 — new command `/handoff`: writes a short hand-over note for a fresh session and gives the line to type there; task-routing now points to it in "Fresh session for the next batch" (thresholds unchanged). Idea adapted from simplybychris/handoff-skill (MIT).
 - 1.21.1 — plain-language: always loaded at the start of every session before the first reply, also in a session started by another session (decision of 18.12.2026).
 - 1.21.0 — new rule `visual-design`: before any visual work load the installed design skills and the project's design notes (agents too); motion only where it explains something; takeaways from the user's references are written down the same day.

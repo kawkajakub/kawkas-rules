@@ -28,6 +28,11 @@ replaces or duplicates it (e.g. `savvy-progress` with `/agents-info`, `savvy-flo
 fable). If such a plugin is enabled (e.g. in `~/.claude/settings.json` → `enabledPlugins`), tell the user and offer to
 disable it. If kawkas-flock is disabled or its panel does not show, tell the user.
 
+Plan on file for long work: when a job has more than 5 steps, keep a short plan file besides the task list:
+`docs/PLAN.md` if the project has a `docs` folder, else `.claude/handoff/PLAN.md` (the folder `/handoff` uses). Write the
+goal, the steps with their status and the decisions; update it as steps finish and delete it or mark it finished at the
+end. It survives context compression, and `/handoff` can point to it (decision of 19.12.2026).
+
 ## 2. Rate each task's complexity (Z0–Z5)
 Weigh: how much must be read and understood, how uncertain the solution is, what a mistake costs, whether judgement is
 needed (style, design, review), how many steps and checks.
