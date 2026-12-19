@@ -19,7 +19,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 | Command | What it does |
 |---|---|
 | `/task-plan [request]` | Shows how the request splits into tasks, each task's complexity and the model/effort it would get, and the current usage level — without starting any work. |
-| `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / red), when they reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
+| `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / red), when they reset, a forecast of whether the 5-hour limit lasts until its reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
 | `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes (every task with a second round counts), the rows with missing tokens or with a model other than the table's, and 1–3 concrete suggestions for moving the thresholds. Workflows are shown separately. Read-only. |
 | `/handoff [focus]` | Writes a short hand-over note (goal, done, next steps, decisions, open questions, key files, what was not verified) to the project's `docs` folder or `.claude/handoff/`, and gives the exact line to type in a fresh session. Use it instead of compressing a long conversation. Edits nothing else. Idea adapted from [simplybychris/handoff-skill](https://github.com/simplybychris/handoff-skill) (MIT). |
 
@@ -182,6 +182,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.24.0 — `/limits` adds a forecast for the 5-hour window on its second line ("w tym tempie limit 5 h skończy się za ok. X" or "wystarczy do resetu"; nothing in the first 30 minutes). task-routing: after a break of over an hour in a conversation above 50 % of context, offers `/handoff` once before new work (decision of 19.12.2026; other thresholds unchanged).
 - 1.23.0 — plain-language: corrections become standing rules (ask once, then change the plugin); evidence before "done". task-routing: plan file (`docs/PLAN.md` or `.claude/handoff/PLAN.md`) for jobs over 5 steps (decision of 19.12.2026; thresholds unchanged).
 - 1.22.0 — new command `/handoff`: writes a short hand-over note for a fresh session and gives the line to type there; task-routing now points to it in "Fresh session for the next batch" (thresholds unchanged). Idea adapted from simplybychris/handoff-skill (MIT).
 - 1.21.1 — plain-language: always loaded at the start of every session before the first reply, also in a session started by another session (decision of 18.12.2026).

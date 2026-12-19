@@ -19,6 +19,10 @@ Otherwise compute, as in the `task-routing` skill of Kawka's Rules:
 Answer in the user's language, at most four short lines:
 1. a coloured dot and the level, e.g. "🟢 zielony — można pracować normalnie" /
    "🔴 czerwony — tylko małe zadania bez pytania";
-2. "5 h: N % (reset za …) · tydzień: N % (reset za …)" and, if listed, "Fable: N %";
+2. "5 h: N % (reset za …) · tydzień: N % (reset za …)" and, if listed, "Fable: N %". Add a forecast for the 5-hour
+   window to this same line: elapsed = 5 h − time to reset; rate = percent used / elapsed; if at this rate the window
+   reaches 100 % before the reset, add "w tym tempie limit 5 h skończy się za ok. X" (hours and minutes, rounded to
+   5 min); otherwise add "w tym tempie wystarczy do resetu". If elapsed is under 30 min (too little data), add
+   nothing and say nothing about it (decision of 19.12.2026);
 3. the pace in plain words only if it is above +10 ("tydzień schodzi szybciej niż czas");
 4. "rozmowa: N % pamięci" and, above 70 %, "po skończonej pracy warto zacząć nową sesję" (never mid-work).

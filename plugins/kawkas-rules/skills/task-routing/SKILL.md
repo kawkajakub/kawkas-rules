@@ -100,6 +100,11 @@ the main conversation splits it, reviews it and reports. So:
   (what is done, what is next, where the files and decisions are) into the project's docs or the shared notes folder,
   and suggest continuing in a new session. A new, unrelated topic goes to a new session whatever the percentage. Never
   in the middle of work: the batch in progress is always finished here.
+- **After a long break** (decision of 19.12.2026). When the user comes back after more than an hour (the prompt cache is
+  gone, so the first answer re-reads the whole conversation at full price) and this conversation already uses more than
+  50 % of its context, offer once, before starting new work, to write `/handoff` and continue in a new session. If the
+  user prefers to stay, carry on and do not ask again. Never in the middle of work. Estimate the break from message
+  timestamps if available, else from `date` versus the last known time; if unknown, do not guess.
 - **Text before screenshots.** To check a page, read its text or accessibility tree first. Take a screenshot (scaled
   down, e.g. 0.6) or zoom into a region only where the look matters: layout, colours, wrapping on a narrow screen.
 - **Big browser checks go to an agent.** With many screens to check (roughly 8 or more), give a Sonnet `medium` agent a
