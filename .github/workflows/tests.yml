@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Version check and plugin validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the version number is the same everywhere
+        run: |
+          node -e '
+          const fs = require("fs");
+          const v = JSON.parse(fs.readFileSync("plugins/kawkas-rules/.claude-plugin/plugin.json", "utf8")).version;
+          const m = JSON.parse(fs.readFileSync(".claude-plugin/marketplace.json", "utf8"));
+          const mv = m.plugins.find(p => p.name === "kawkas-rules").version;
+          const bad = mv !== v ? ["marketplace.json says " + mv] : [];
+          for (const f of ["README.md", "plugins/kawkas-rules/README.md"]) {
+            const t = fs.readFileSync(f, "utf8").split(/\r?\n/);
+            const first = t[t.indexOf("## Version history") + 1].match(/^- (\S+)/);
+            if (!first || first[1] !== v) bad.push(f + " lists " + (first && first[1]) + " first");
+          }
+          if (bad.length) { console.error("plugin.json says " + v + " but " + bad.join("; ")); process.exit(1); }
+          console.log("Version " + v + " matches everywhere.");'
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install the Claude Code command line tool (fixed version)
+        run: npm install -g @anthropic-ai/claude-code@2.1.340
+      - name: Check the marketplace files
+        run: claude plugin validate .
+      - name: Check the plugin files
+        run: claude plugin validate plugins/kawkas-rules

@@ -74,7 +74,8 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    go to a Sonnet agent with a checklist; agent briefs point at exact files and lines. The review of every agent's diff,
    the tests and a look at the result are never skipped.
 5. **Safe parallel work**: commit only your own files when others work in the same folder; a fresh agent reviews
-   security before committing anything that takes outside input (e-mail, forms, API, files); parallel browser checks
+   security before committing anything that takes outside input (e-mail, forms, API, files); before a push to a public
+   repository: tests, the author address, a fresh two-pass review and the user's consent; parallel browser checks
    use separate host names and ports, and leftover test servers are stopped; on Windows, no `sed -i` edits (line endings,
    UTF-8).
 
@@ -184,6 +185,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.26.0 — task-routing: a checklist before pushing to a public repository (tests, author address checked before the push, a fresh review in two passes: bugs and fit to the request, the user's consent, green tests on GitHub afterwards). This repository is now checked on GitHub after every push (decision of 20.12.2026). Marketplace: Kawka's Cleanup 1.1.1, Kawka's Flock 0.5.1.
 - 1.25.0 — new rule `natural-writing`: before a text is published or sent, check it against a short list of phrases that make it sound like AI wrote it, 15 patterns for English and a separate 15 for Polish (one hit is a coincidence, a cluster is the problem; a style aid, not a detector; English list chosen from [AI Slop Detector](https://github.com/FeedHive/ai-slop-detector), MIT). visual-design: a table "job -> skill to load", at most two per job; Impeccable is chosen for larger web pages without asking, its automatic checks switched off only in projects that are not websites (decision of 19.12.2026).
 - 1.24.0 — `/limits` adds a forecast for the 5-hour window on its second line ("w tym tempie limit 5 h skończy się za ok. X" or "wystarczy do resetu"; nothing in the first 30 minutes). task-routing: after a break of over an hour in a conversation above 50 % of context, offers `/handoff` once before new work (decision of 19.12.2026; other thresholds unchanged).
 - 1.23.0 — plain-language: corrections become standing rules (ask once, then change the plugin); evidence before "done". task-routing: plan file (`docs/PLAN.md` or `.claude/handoff/PLAN.md`) for jobs over 5 steps (decision of 19.12.2026; thresholds unchanged).
