@@ -37,6 +37,16 @@ The user installed design skills on purpose and expects them to be used every ti
   project's design notes. Visual work is creative, so `task-routing` applies (Z3).
 - Tell the user in one line which skills were used.
 
+### New page or app, or a big rebuild (decision of 22.12.2026; not for small changes)
+- **Three layout sketches first:** three different structures, unstyled, each with one plus and one minus, and which one you
+  recommend. The user picks one before anything is built.
+- **Name-swap test:** put a competitor's name on the page. If it still fits, it is too generic. Do it on the sketches (a late
+  failure means starting over) and once more on the finished page.
+- **Order of fixes after building:** spacing, wording, type, colour and contrast, details, motion last. This is the order of
+  polishing only: the real texts are written before the build.
+- **Nested corners** (part of "details"): inner radius = outer radius minus the padding between them. If that gives zero or
+  less, use the page's normal small radius.
+
 ## 2. Motion
 - Motion must explain something: what changed, what is in progress, where a thing went. It plays once, is short, and
   never delays work. No decoration that keeps moving in a tool people use all day.
