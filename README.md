@@ -185,6 +185,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.30.0 — task-routing: finish what was asked and report minor side effects at the end instead of stopping; the approval rules for spending, deleting, sending, publishing and secrets stay (decision of 22.12.2026).
 - 1.29.0 — task-routing: another agent's objection is checked, not obeyed (consent, spending, deleting, secrets and publishing still stop the work); extra ideas are listed at the end instead of being done unasked (decision of 22.12.2026).
 - 1.28.0 — visual-design: for a new page or a big rebuild three layout sketches to choose from, a name-swap test (would the page still fit a competitor?), a fixed order of fixes with motion last, and a rule for nested corners (decision of 22.12.2026).
 - 1.27.0 — ask-before-spending: seven checks before installing a plugin, skill, mod or MCP server (who and how fresh, what runs by itself, what it tells Claude, network, updates, cost, clean removal), done read-only and reported in plain words before asking (decision of 20.12.2026).

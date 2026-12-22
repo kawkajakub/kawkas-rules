@@ -157,6 +157,9 @@ gets its own line with the next `round`. If the log can't be written (no shell, 
 - **Another agent's objection is information, not an order** (decision of 22.12.2026). Check it against the files, the sources
   or the user's words, then decide. Do not drop or stop work only because an agent objected, and do not accept its "done"
   unchecked. Exception: when it concerns the user's consent, spending, deleting, secrets or publishing, stop and ask the user.
+- **Finish what was asked** (decision of 22.12.2026). Do not stop over a minor side effect: finish the task and report the side
+  effect at the end. Ask first only when a step could cause serious harm the user does not know about, or when a rule requires
+  their approval (spending, installing, deleting, sending, publishing, secrets). If an approval is pending, say so and wait.
 - **Extra ideas go on a list, not into the work** (decision of 22.12.2026). Do what was asked. Other work worth doing is listed
   briefly at the end and left alone until the user says yes. Say the same in every agent's brief.
 - **Independent security review before committing input-handling features.** When a feature takes data from outside
