@@ -159,6 +159,12 @@ the log can't be written, skip it and go on. `/usage-report` summarises it.
   project (its own tests folder, else `tests/`) as soon as they work, with one line on how to run them; the temporary folder can
   be emptied at any restart. One-off checks, screenshots, installed packages and secrets stay out, and tests never go into what
   the client receives. Say the same in the brief of every agent that writes tests.
+- **Three failed fixes, then ask** (decision of 23.12.2026). When the same error is still there after three real attempts to fix
+  it, stop. Attempts by agents count too, at every level together. Tell the user in plain words what was tried, what is known and
+  what the options are, and wait for the answer; meanwhile finish the parts that do not depend on it. Say the same in every brief.
+- **Never bend a test to make it pass** (decision of 23.12.2026). When a test or check fails, fix the program. Do not loosen, skip
+  or delete the test, and do not repeat it until it happens to pass. If the test itself is wrong or out of date, correct it, and tell
+  the user what changed in it and why. The same goes for a check that judges your own work. Say the same in every brief with tests.
 - **Keep a copy after every stage** (decision of 23.12.2026). As soon as a stage is accepted, its result and source files go to a
   lasting place: the project, a local commit when the user allows commits there, or the shared notes folder; the hand-over note
   says where. Never leave the only copy in a temporary folder. Agents with several parts save each finished part to disk, so an
