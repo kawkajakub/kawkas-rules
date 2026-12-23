@@ -185,6 +185,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.34.0 — task-routing: an acceptance list before every Z4 and Z5 task, a lasting copy after every accepted stage, and a check for newer rules before each new stage of a long conversation (decisions of 23.12.2026).
 - 1.33.0 — task-routing: the long rule is split: usage log details, the checklist before a push, and browser/Windows notes are separate files read only when needed (wording unchanged); new: awkward data in every brief from the start, check line endings after scripted edits. plain-language: when the user's words can mean more than one thing, name what you mean first (decisions of 23.12.2026).
 - 1.32.0 — task-routing: Kaizen - after every finished stage a short look back and 1-3 small improvements within the task; bigger ideas go on the list (decision of 23.12.2026).
 - 1.31.0 — task-routing: tests and check scripts worth running again are kept in the project folder, not in a temporary one (decision of 23.12.2026).

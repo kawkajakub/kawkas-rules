@@ -62,6 +62,9 @@ Also:
   NOT Fable: planning fixes, polish and ordinary batches (the main conversation plans them; an Opus `medium` agent when
   the plan needs a lot of reading), analyses, summaries and visualisations of existing material (e.g. a status map of a
   process), code reviews and reports (Opus `medium`, Z3), mechanical work and browser checks (Sonnet / Haiku).
+- **Acceptance list for Z4 and Z5** (decision of 23.12.2026). Before the agent starts, write 3-7 checkable points that say when
+  the result is good, from the user's side ("an inquiry can be saved with a name only"), and put them in the brief. Check each
+  one yourself before accepting; a point that fails goes back for fixes.
 - A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
   Exception: when that agent FAILED at the task (could not find or fix it), do not resume it — start a new agent one
   level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.
@@ -105,6 +108,10 @@ the main conversation splits it, reviews it and reports. So:
   50 % of its context, offer once, before starting new work, to write `/handoff` and continue in a new session. If the
   user prefers to stay, carry on and do not ask again. Never in the middle of work. Estimate the break from message
   timestamps if available, else from `date` versus the last known time; if unknown, do not guess.
+- **Fresh rules in a long conversation** (decision of 23.12.2026). Before each new stage compare the version in this skill's
+  folder path with `version` of `kawkas-rules` in `~/.claude/plugins/installed_plugins.json`. If a newer one is installed, read
+  "Version history" in its README (`installPath`) and only the rule files that changed, then follow them. Not in the middle of
+  a stage, and no message to the user about it.
 - **Text before screenshots.** To check a page, read its text or accessibility tree first. Take a screenshot (scaled
   down, e.g. 0.6) or zoom into a region only where the look matters: layout, colours, wrapping on a narrow screen.
 - **Big browser checks go to an agent.** With many screens to check (roughly 8 or more), give a Sonnet `medium` agent a
@@ -152,6 +159,10 @@ the log can't be written, skip it and go on. `/usage-report` summarises it.
   project (its own tests folder, else `tests/`) as soon as they work, with one line on how to run them; the temporary folder can
   be emptied at any restart. One-off checks, screenshots, installed packages and secrets stay out, and tests never go into what
   the client receives. Say the same in the brief of every agent that writes tests.
+- **Keep a copy after every stage** (decision of 23.12.2026). As soon as a stage is accepted, its result and source files go to a
+  lasting place: the project, a local commit when the user allows commits there, or the shared notes folder; the hand-over note
+  says where. Never leave the only copy in a temporary folder. Agents with several parts save each finished part to disk, so an
+  interrupted run can be resumed. No secrets in the copy, and never overwrite the previous good one before the new one is checked.
 - **Independent security review before committing input-handling features.** When a feature takes data from outside
   (e-mail, web forms, an API endpoint, uploaded files), a fresh Opus `medium` agent that did not build it reviews it
   read-only before the commit: injection, escaping, permissions, resource exhaustion, secrets in logs. Fix what it
