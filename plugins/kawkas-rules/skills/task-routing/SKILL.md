@@ -162,6 +162,11 @@ gets its own line with the next `round`. If the log can't be written (no shell, 
   their approval (spending, installing, deleting, sending, publishing, secrets). If an approval is pending, say so and wait.
 - **Extra ideas go on a list, not into the work** (decision of 22.12.2026). Do what was asked. Other work worth doing is listed
   briefly at the end and left alone until the user says yes. Say the same in every agent's brief.
+- **Kaizen: small improvements after every stage** (decision of 23.12.2026). When a stage is finished and checked, look back at
+  it before starting the next one: what worked, what failed, what was awkward. Make 1-3 small improvements at once, inside what
+  was asked and easy to undo, and check again; bigger or new ideas go on the list (rule above). One round per stage, then move
+  on. Put a lesson about the way of working into the next briefs, and tell the user the result in one or two sentences. Ask the
+  same of agents whose brief has several parts. Not for Z0 work or answers.
 - **Keep tests in the project folder** (decision of 23.12.2026). Tests and check scripts that will be needed again go into the
   project (its own tests folder, else `tests/`) as soon as they work, with one line on how to run them; the temporary folder can
   be emptied at any restart. One-off checks, screenshots, installed packages and secrets stay out, and tests never go into what

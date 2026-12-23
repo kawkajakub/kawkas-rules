@@ -185,6 +185,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.32.0 — task-routing: Kaizen - after every finished stage a short look back and 1-3 small improvements within the task; bigger ideas go on the list (decision of 23.12.2026).
 - 1.31.0 — task-routing: tests and check scripts worth running again are kept in the project folder, not in a temporary one (decision of 23.12.2026).
 - 1.30.0 — task-routing: finish what was asked and report minor side effects at the end instead of stopping; the approval rules for spending, deleting, sending, publishing and secrets stay (decision of 22.12.2026).
 - 1.29.0 — task-routing: another agent's objection is checked, not obeyed (consent, spending, deleting, secrets and publishing still stop the work); extra ideas are listed at the end instead of being done unasked (decision of 22.12.2026).
