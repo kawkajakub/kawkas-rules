@@ -116,40 +116,18 @@ the main conversation splits it, reviews it and reports. So:
   and to a fresh session saves more than lowering the main conversation's effort.
 
 ## 5. Log every agent run (usage log)
-So the thresholds above can be tuned later, append ONE line per finished subagent run to the usage log
-`~/.claude/kawkas-rules/usage-log.csv`, as soon as you have judged its result. Do it silently (no message to the user
-about it); never log Z0 work you did yourself. Log from the rules you already loaded this session: do not load this
-skill again just to write the line (decision of 13.12.2026: each load re-sends about 4k tokens).
-
-Columns (comma-separated, no quotes):
+As soon as you have judged a finished subagent run, append ONE line to `~/.claude/kawkas-rules/usage-log.csv`, silently (no
+message to the user). Never log Z0 work you did yourself, and do not load this skill again just to write the line. Columns
+(comma-separated, no quotes, no commas inside a field):
 `date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outcome`
-- `date`: local date and time `YYYY-MM-DD HH:MM` (the commands below fill it in);
-- `project`: the name of the current working folder only (not the full path);
-- `task`: a few words (the Agent `description` is fine) — no commas, quotes, `$` or backticks;
-- `complexity`: the rating you gave, `Z1`–`Z5`; `round`: 1 for the first run of the task, 2, 3… for each fix or retry;
-  every later round keeps the task name (a retry that moved up a level carries the new rating);
-- `model` (`haiku`, `sonnet`, `opus`, `fable`) and `effort` (`low`, `medium`, `high`…) the agent actually ran with —
-  for an agent type with a fixed model, write that model;
-- `tokens`, `tool_uses`, `duration_s`: from the agent's result (`subagent_tokens`, `tool_uses`, `duration_ms` ÷ 1000,
-  rounded); leave a field empty if the result does not report it;
-- `outcome`: `accepted` (used as delivered), `fixes` (you sent it back or had to repair it), `failed` (unusable,
-  redone another way).
+- `project`: the working folder's name only; `task`: a few words; `complexity`: `Z1`–`Z5`; `round`: 1, then 2, 3… for each fix or
+  retry of the same task (same task name, its own line; earlier lines stay as they are);
+- `model`, `effort`: what the agent really ran with; `tokens`, `tool_uses`, `duration_s`: from its result, empty if not reported;
+- `outcome`: `accepted` (used as delivered), `fixes` (sent back or repaired), `failed` (redone another way).
 
-A workflow gets ONE line for all its agents: the word `workflow` and the number of agents in `task`, the highest level
-among them, `model` and `effort` = `mixed`, and the totals.
-
-Append with the shell you have; it creates the folder and the header line the first time. Replace the sample values.
-- PowerShell (Windows):
-  ```
-  $d="$HOME\.claude\kawkas-rules"; $f="$d\usage-log.csv"; if (-not (Test-Path $f)) { New-Item -ItemType Directory -Force $d | Out-Null; Set-Content -Encoding utf8 $f 'date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outcome' }; Add-Content -Encoding utf8 $f "$(Get-Date -Format 'yyyy-MM-dd HH:mm'),my-project,contact form tests,Z2,1,sonnet,medium,41200,23,185,accepted"
-  ```
-- bash / zsh (macOS, Linux):
-  ```
-  d=~/.claude/kawkas-rules; f=$d/usage-log.csv; [ -f "$f" ] || { mkdir -p "$d"; echo 'date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outcome' > "$f"; }; echo "$(date '+%Y-%m-%d %H:%M'),my-project,contact form tests,Z2,1,sonnet,medium,41200,23,185,accepted" >> "$f"
-  ```
-If an agent was sent back for fixes, change nothing already written: its first line says `fixes`, and the resumed run
-gets its own line with the next `round`. If the log can't be written (no shell, permission refused), skip it and go on.
-`/usage-report` summarises the log.
+macOS / Linux: `echo "$(date '+%Y-%m-%d %H:%M'),my-project,contact form tests,Z2,1,sonnet,medium,41200,23,185,accepted" >> ~/.claude/kawkas-rules/usage-log.csv`
+No such file yet, Windows, or a workflow (one line for all its agents): read `usage-log.md` in this skill's folder first. If
+the log can't be written, skip it and go on. `/usage-report` summarises it.
 
 ## 6. Safe parallel work (decision of 10.12.2026)
 - **Commit only your own files.** When another session or other agents work in the same folder, never commit
@@ -167,6 +145,9 @@ gets its own line with the next `round`. If the log can't be written (no shell, 
   was asked and easy to undo, and check again; bigger or new ideas go on the list (rule above). One round per stage, then move
   on. Put a lesson about the way of working into the next briefs, and tell the user the result in one or two sentences. Ask the
   same of agents whose brief has several parts. Not for Z0 work or answers.
+- **Awkward data from the start** (decision of 23.12.2026). The brief for anything with screens, forms or data names the awkward
+  cases to build for and test: empty, very long, only one, hundreds, special characters, a wrong format, a double click, going
+  back half-way. Choose the ones that fit; they are no reason to add features.
 - **Keep tests in the project folder** (decision of 23.12.2026). Tests and check scripts that will be needed again go into the
   project (its own tests folder, else `tests/`) as soon as they work, with one line on how to run them; the temporary folder can
   be emptied at any restart. One-off checks, screenshots, installed packages and secrets stay out, and tests never go into what
@@ -175,18 +156,9 @@ gets its own line with the next `round`. If the log can't be written (no shell, 
   (e-mail, web forms, an API endpoint, uploaded files), a fresh Opus `medium` agent that did not build it reviews it
   read-only before the commit: injection, escaping, permissions, resource exhaustion, secrets in logs. Fix what it
   confirms, then commit.
-- **Before pushing to a public repository** (decision of 20.12.2026), in this order, as separate steps:
-  1. Tests and validation pass.
-  2. `git log @{u}.. --format="%h %ae %ce"`: every author and committer address is the user's noreply address, never a
-     private one; no secrets or private data in the diff. Look at the result BEFORE running the push, never in one command.
-  3. A change bigger than a few lines, or any code that deletes, spends or runs as administrator, gets a fresh review
-     first (`/code-review high`, or an Opus `medium` agent that did not build it), in two separate passes: bugs, and fit
-     to the request (what was asked and is missing, what was added and not asked). Fix what is confirmed, with a test that
-     fails on the old code. Tell the user the second pass in plain words.
-  4. Push only with the user's consent. After the push, check that the tests on GitHub are green; if not, say so and fix.
-- **Parallel browser checks:** every agent gets its own address (its own port AND its own host name, e.g.
-  `localhost:8101` and `127.0.0.1:8102` — cookies are shared per host, so logins on the same host log each other out).
-  At the end, check that no test server is still listening (list listening ports) and stop the leftovers.
-- **Windows: no `sed -i` for edits.** It can rewrite the line endings of the whole file (CRLF → LF) or break UTF-8
-  characters. Use the editor tool (Edit) or a UTF-8-aware tool (`perl -CSD -Mutf8 -pi`), and check `git diff --stat`
-  that only the intended lines changed.
+- **Before pushing to a public repository:** read `before-push.md` in this skill's folder and follow it in order (tests, author
+  addresses and secrets, a fresh review, the user's consent, then the checks on GitHub). Never push without the user's consent.
+- **Several agents checking pages in browsers at once, or editing files from a shell on Windows:** read `browser-and-windows.md`
+  in this skill's folder first.
+- **Edits made by a script** (`sed`, Python and the like) can rewrite the line endings of the whole file on any system. Check
+  `git diff --stat` before committing: only the intended lines may have changed.

@@ -21,6 +21,9 @@ The user is not a developer. Every message to them follows these rules, in every
   result, the command output, a screenshot, or the path of the file that was opened and checked. If something was not
   checked, say so plainly instead of "gotowe" (decision of 19.12.2026).
 - **One decision at a time.** When something needs the user's decision, end with one clear question.
+- **Unclear words: name what you mean first** (decision of 23.12.2026). When the user's words can point to more than one thing
+  ("add those three", "the other one", "do that"), name in one sentence the things you are about to do before starting. If a
+  wrong guess would cost a lot of work or could not be undone, ask and wait; otherwise go on, and the user can correct you.
 - **Corrections become rules.** When the user corrects how you work or asks for something to always be done a certain
   way, finish the correction first, then ask in one short question whether to save it as a standing rule (e.g. "Zapisać
   to jako stałą zasadę?"); on yes, change the plugin the usual way (as `~/.claude/CLAUDE.md` describes). Not for one-off
