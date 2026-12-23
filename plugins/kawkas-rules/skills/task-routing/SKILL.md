@@ -65,6 +65,10 @@ Also:
 - **Acceptance list for Z4 and Z5** (decision of 23.12.2026). Before the agent starts, write 3-7 checkable points that say when
   the result is good, from the user's side ("an inquiry can be saved with a name only"), and put them in the brief. Check each
   one yourself before accepting; a point that fails goes back for fixes.
+- **A goal with a number** (decision of 23.12.2026). When something should get faster, simpler, smaller or cheaper, set the number
+  first ("a new inquiry is saved in under 30 seconds"); if the user gave none, propose one. Measure today's value, improve, measure
+  again the same way, and go on until the goal is met. Stop and tell the user when two rounds in a row bring no real gain, or when
+  the goal would cost quality or safety. Matters of taste (humour, look) get an acceptance list, never an invented number.
 - A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
   Exception: when that agent FAILED at the task (could not find or fix it), do not resume it — start a new agent one
   level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.
