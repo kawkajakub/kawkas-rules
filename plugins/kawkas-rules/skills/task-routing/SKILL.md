@@ -162,6 +162,10 @@ gets its own line with the next `round`. If the log can't be written (no shell, 
   their approval (spending, installing, deleting, sending, publishing, secrets). If an approval is pending, say so and wait.
 - **Extra ideas go on a list, not into the work** (decision of 22.12.2026). Do what was asked. Other work worth doing is listed
   briefly at the end and left alone until the user says yes. Say the same in every agent's brief.
+- **Keep tests in the project folder** (decision of 23.12.2026). Tests and check scripts that will be needed again go into the
+  project (its own tests folder, else `tests/`) as soon as they work, with one line on how to run them; the temporary folder can
+  be emptied at any restart. One-off checks, screenshots, installed packages and secrets stay out, and tests never go into what
+  the client receives. Say the same in the brief of every agent that writes tests.
 - **Independent security review before committing input-handling features.** When a feature takes data from outside
   (e-mail, web forms, an API endpoint, uploaded files), a fresh Opus `medium` agent that did not build it reviews it
   read-only before the commit: injection, escaping, permissions, resource exhaustion, secrets in logs. Fix what it
