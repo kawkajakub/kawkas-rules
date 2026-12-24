@@ -84,7 +84,7 @@ Also:
   size: anything new, names, titles, thumbnails, the opening line or the punchline of a script, and several touch-ups that
   together change the piece. If the user does not like the first touch-up, hand the next attempt to an agent.
   Not creative (decision of 13.12.2026): putting in the exact wording or value the user gave (a word, title, colour,
-  number) is Z0 in one or a few known places, Z1 (a rename) across many files. Z3 starts where Claude invents, chooses or judges.
+  number) is Z0 in one or a few known places, Z1 (a rename) across many files. Apart from the touch-ups above, Z3 starts where Claude invents, chooses or judges.
   A research task that ends in creative recommendations ("what works, what should we call it") is creative too:
   split it into fact-gathering (Z2, Sonnet) and the creative conclusions (Z3, Opus).
 - Use exactly the model and effort the table gives (Z3 = Opus `medium`, and so on). A preference for a cheaper model

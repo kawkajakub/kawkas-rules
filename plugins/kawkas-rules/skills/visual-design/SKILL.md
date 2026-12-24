@@ -34,7 +34,7 @@ The user installed design skills on purpose and expects them to be used every ti
   generation or extra design files (`PRODUCT.md`, `DESIGN.md`) without asking; a pure black `#000` theme stays black.
 - Do not load `design-skills:*` by default: the shorter skills above cover the same ground.
 - Agents can't see this conversation: name the skills in the brief and tell the agent to load them, and give it the
-  project's design notes. Visual work is creative, so `task-routing` applies (Z3).
+  project's design notes. Visual work is creative, so `task-routing` applies (Z3; a small touch-up is Z0, done by yourself).
 - Tell the user in one line which skills were used.
 
 ### New page or app, or a big rebuild (decision of 22.12.2026; not for small changes)

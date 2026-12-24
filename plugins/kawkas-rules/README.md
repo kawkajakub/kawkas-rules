@@ -56,7 +56,7 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
 
    **Every creative task** (names, logos, banners, thumbnails, visual style, scripts, jokes, sound choices, judging
    what is catchy) is Z3 — an Opus medium agent, never a cheaper model. The one exception: a small touch-up of an existing piece (one
-   sentence, a label, a shade) is done in the main conversation. Putting in the exact wording or value the user gave is not creative: that is Z0 (Z1 when it is a rename across many files).
+   sentence, a label, a shade) is done in the main conversation; names, titles, thumbnails, openings and punchlines still go to the agent. Putting in the exact wording or value the user gave is not creative: that is Z0 (Z1 when it is a rename across many files).
 
    **Agents** are started as the built-in general-purpose type (Explore for read-only searching), always with the
    model and effort from the table; agent types from other plugins are not used. A workflow (many agents at once) runs
@@ -237,7 +237,7 @@ claude plugin install kawkas-flock@kawkas-rules
 
 ### Po polsku, w skrócie
 Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności (model i wysiłek
-dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie, ale wpisanie
+dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie, z wyjątkiem drobnej poprawki czegoś, co już istnieje (Z0, bez agenta), ale wpisanie
 dokładnie podanego słowa lub wartości to Z0, bez agenta; Fable tylko tam, gdzie się opłaca: fundamenty nowych dużych
 modułów, zadania Z5 i decyzje wysokiego ryzyka). Przed podziałem większej pracy Claude sprawdza limity; poziomu zadania
 nigdy nie obniża z powodu ich zużycia, tylko pyta przed większymi zadaniami. Workflow (wielu agentów naraz) tylko na
