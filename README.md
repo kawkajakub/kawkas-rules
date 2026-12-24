@@ -46,7 +46,7 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    | Z0 trivial | change one value in a file already open in the conversation, put in a word the user gave | Claude itself | — |
    | Z1 mechanical | renames, conversions, run the tests and report | agent | Haiku low (Sonnet low if code must be read) |
    | Z2 simple | gather facts on the web, a small script, a checklist review | agent | Sonnet medium |
-   | Z3 medium | a feature across a few files with a clear spec, a refactor, every creative task | agent | Opus medium |
+   | Z3 medium | a feature across a few files with a clear spec, a refactor, every creative task except a small touch-up | agent | Opus medium |
    | Z4 hard | a large new system, a bug with an unknown cause | agent | Opus high |
    | Z5 hardest | a task Opus high already failed once | agent | Fable high |
 
@@ -55,8 +55,8 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    analyses and visualisations of existing material, reviews and reports go to the main conversation or Opus medium.
 
    **Every creative task** (names, logos, banners, thumbnails, visual style, scripts, jokes, sound choices, judging
-   what is catchy) is Z3 — an Opus medium agent, whatever its size, never a cheaper model and never done in the main
-   conversation. Putting in the exact wording or value the user gave is not creative: that is Z0 (Z1 when it is a rename across many files).
+   what is catchy) is Z3 — an Opus medium agent, never a cheaper model. The one exception: a small touch-up of an existing piece (one
+   sentence, a label, a shade) is done in the main conversation. Putting in the exact wording or value the user gave is not creative: that is Z0 (Z1 when it is a rename across many files).
 
    **Agents** are started as the built-in general-purpose type (Explore for read-only searching), always with the
    model and effort from the table; agent types from other plugins are not used. A workflow (many agents at once) runs
@@ -185,6 +185,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.37.0 — task-routing: small creative touch-ups of an existing piece (one sentence, a label, a shade) are done in the main conversation; names, titles, thumbnails, openings, punchlines and anything new still go to an Opus agent (decision of 24.12.2026).
 - 1.36.0 — task-routing: when something should get faster, simpler or cheaper, set a number first, measure, and improve until it is met; matters of taste get no invented numbers (decision of 23.12.2026).
 - 1.35.0 — task-routing: stop and ask the user after three failed fixes of the same error, and never loosen, skip or delete a test just to make it pass (decisions of 23.12.2026).
 - 1.34.0 — task-routing: an acceptance list before every Z4 and Z5 task, a lasting copy after every accepted stage, and a check for newer rules before each new stage of a long conversation (decisions of 23.12.2026).
