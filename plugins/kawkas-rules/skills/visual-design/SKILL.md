@@ -62,3 +62,9 @@ The user installed design skills on purpose and expects them to be used every ti
 ## 4. After the change
 Look at the result at phone, tablet and desktop width, in light and dark mode if the product has both, and write the
 decision into the design notes.
+
+**List the choices the user did not make** (decision of 28.12.2026). While working, keep a short list of the look and style
+decisions that were not in the request or the project's notes. In the closing message show the ones that matter, at most
+five, one line each: what you chose, and the other option you considered. This also covers the look of films and graphics.
+Skip it for a small touch-up, and never invent alternatives you did not consider. Agents that do visual work return this
+list with their result, so say so in the brief.
