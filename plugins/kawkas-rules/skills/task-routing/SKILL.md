@@ -69,6 +69,12 @@ Also:
   first ("a new inquiry is saved in under 30 seconds"); if the user gave none, propose one. Measure today's value, improve, measure
   again the same way, and go on until the goal is met. Stop and tell the user when two rounds in a row bring no real gain, or when
   the goal would cost quality or safety. Matters of taste (humour, look) get an acceptance list, never an invented number.
+- **Expensive decision: two fresh opinions** (decision of 28.12.2026). When the user asks whether to do something that would cost a lot
+  of money or work, or is hard to undo, start two new agents (Opus `medium`) at the same time before advising. One looks for what is
+  wrong or missing and why it could fail; it gets the needed background. The other judges as an outsider and gets only the question in plain
+  words, without background. Ask both neutrally: do not say what the user or you prefer. Then give the user one recommendation, the first step
+  and where the two disagreed. Their agreement is not proof (it is the same model): check the facts the decision rests on. The user decides.
+  Not for small, easily undone or purely factual questions, or for a decision the user has already made.
 - A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
   Exception: when that agent FAILED at the task (could not find or fix it), do not resume it — start a new agent one
   level higher (after Opus `high` failed: Fable `high`) and give it the failed agent's findings in the brief.

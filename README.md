@@ -185,6 +185,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.39.0 — task-routing: before advising on an expensive or hard-to-undo decision, ask two fresh agents, one looking for flaws and one judging as an outsider without background (decision of 28.12.2026; idea from LLM Council).
 - 1.38.0 — visual-design: after visual work, list the look and style choices that were not in the request, at most five, each with the other option considered (decision of 28.12.2026).
 - 1.37.0 — task-routing: small creative touch-ups of an existing piece (one sentence, a label, a shade) are done in the main conversation; names, titles, thumbnails, openings, punchlines and anything new still go to an Opus agent (decision of 24.12.2026).
 - 1.36.0 — task-routing: when something should get faster, simpler or cheaper, set a number first, measure, and improve until it is met; matters of taste get no invented numbers (decision of 23.12.2026).
