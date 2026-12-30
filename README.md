@@ -10,7 +10,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 
 | Rule (skill) | When Claude uses it | What it does |
 |---|---|---|
-| `task-routing` | once per session, before the first multi-step plan or the first subagent | Splits the work into tasks, rates each task's complexity Z0–Z5 and gives it the cheapest executor that will get it right (itself, a resumed agent or a new agent, with a model and effort level); checks the usage limits first and asks before bigger tasks when they run high (never a cheaper model because of them); logs what every agent used. |
+| `task-routing` | once per session, before the first multi-step plan or the first subagent | Splits the work into tasks, rates each task's complexity Z0–Z5 and gives it the cheapest executor that will get it right (itself, a resumed agent or a new agent, with a model and effort level); has one sample finished before the parallel rest and known faults fixed before an agent reports; checks the usage limits first and asks before bigger tasks when they run high (never a cheaper model because of them); logs every agent run. |
 | `plain-language` | before every message to the user | Replies in the user's language, short and simple, for a non-developer; honest about what was and wasn't checked, with evidence before "done"; offers to save the user's corrections as standing rules. |
 | `ask-before-spending` | before paid generations/APIs, downloads, installs, purchases | Quotes the cost (credits, size, source) and waits for a clear yes; prefers free options. Before installing a plugin, skill, mod or MCP server it runs seven safety checks at the source. |
 | `facts-with-sources` | before writing or checking factual content | Every claim gets a source the user can open (two for the key ones); disputed claims are marked or cut; media licences are recorded. |
@@ -21,7 +21,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 |---|---|
 | `/task-plan [request]` | Shows how the request splits into tasks, each task's complexity and the model/effort it would get, and the current usage level — without starting any work. |
 | `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / red), when they reset, a forecast of whether the 5-hour limit lasts until its reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
-| `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average tokens and time of agent runs and how often they needed fixes (every task with a second round counts), the rows with missing tokens or with a model other than the table's, and 1–3 concrete suggestions for moving the thresholds. Workflows are shown separately. Read-only. |
+| `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average final context size and time of agent runs and how often they needed fixes (small touch-ups are counted separately), the rows with missing tokens or with a model other than the table's, and 1–3 concrete suggestions for moving the thresholds. Workflows are shown separately. Read-only. |
 | `/handoff [focus]` | Writes a short hand-over note (goal, done, next steps, decisions, open questions, key files, what was not verified) to the project's `docs` folder or `.claude/handoff/`, and gives the exact line to type in a fresh session. Use it instead of compressing a long conversation. Edits nothing else. Idea adapted from [simplybychris/handoff-skill](https://github.com/simplybychris/handoff-skill) (MIT). |
 
 **Progress band.** When Claude splits a request into two or more tasks, a row appears above the prompt: a pixel-art
@@ -37,7 +37,8 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
 
 1. **Check the usage limits** before larger work (see 3), then **split** the request into tasks, each with one
    checkable result. Independent tasks may run in parallel (each with
-   its own files); dependent ones run in order.
+   its own files); dependent ones run in order. When several parts share a style, one hard piece is finished and
+   corrected first, then the others start.
 2. **Rate** each task's complexity — how much must be read, how uncertain the solution is, what a mistake costs,
    whether judgement is needed, how many steps:
 
@@ -47,11 +48,11 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    | Z1 mechanical | renames, conversions, run the tests and report | agent | Haiku low (Sonnet low if code must be read) |
    | Z2 simple | gather facts on the web, a small script, a checklist review | agent | Sonnet medium |
    | Z3 medium | a feature across a few files with a clear spec, a refactor, every creative task except a small touch-up | agent | Opus medium |
-   | Z4 hard | a large new system, a bug with an unknown cause | agent | Opus high |
-   | Z5 hardest | a task Opus high already failed once | agent | Fable high |
+   | Z4 hard | a large new system, the foundations of a large module, a high-risk decision, a bug with an unknown cause | agent | Opus high |
+   | Z5 hardest | a task Opus high already failed once | a new agent | Opus high |
 
-   **Fable only where it pays off:** the foundations of a new, large module or feature (new data model, architecture,
-   high risk), Z5 tasks and high-risk decisions (security, money, data loss). Planning fixes and ordinary batches,
+   **Opus high only where it pays off:** besides large builds and unknown causes, the foundations of a new, large module
+   or feature (new data model, architecture, high risk), Z5 tasks and high-risk decisions (security, money, data loss). Planning fixes and ordinary batches,
    analyses and visualisations of existing material, reviews and reports go to the main conversation or Opus medium.
 
    **Every creative task** (names, logos, banners, thumbnails, visual style, scripts, jokes, sound choices, judging
@@ -63,7 +64,12 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    only when the user asks for it or has switched that mode on, and its agents follow the same table.
 
    A fix in code that an agent built goes back to **that agent** (it already knows the code). A task that proves harder
-   than rated moves up **one** level. Never `max`/`xhigh` unless asked; skills that name a model for a step win.
+   than rated moves up **one** level. An agent that failed is not resumed: a new one gets its findings. Z4 and Z5 use the
+   same model and effort, so from Z4 to Z5 the change is that fresh agent, not a stronger model. Never `max`/`xhigh`
+   unless asked; skills that name a model for a step win.
+
+   **Every brief ends the same way:** fix the faults you know of before reporting (read-only reviews only report), do only what
+   was asked, save each finished part, never loosen a check, stop after three failed tries; then the limits the user set.
 3. **Adjust for usage** (Claude desktop app, which can read the plan limits): a task's level is never lowered because of
    usage; above 80 % of the 5-hour limit or 85 % of the week, only small tasks run without asking; a long
    conversation (> 50 % of the context window) hands multi-step work to fresh agents; a new session is
@@ -77,10 +83,11 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    security before committing anything that takes outside input (e-mail, forms, API, files); before a push to a public
    repository: tests, the author address, a fresh two-pass review and the user's consent; parallel browser checks
    use separate host names and ports, and leftover test servers are stopped; on Windows, no `sed -i` edits (line endings,
-   UTF-8).
+   UTF-8). Claude never adds a new ban, check or approval step to the rules, its memory or a brief without the user's yes;
+   a limit given for one task ends with that task.
 
 Why: a fresh agent can't see the conversation and must re-read the code, so tiny edits are cheapest done in place;
-large builds deserve a strong model, but "max" effort and the top model are rarely needed and burn the limits fastest.
+large builds deserve a strong model, but "max" effort is rarely needed and burns the limits fastest.
 
 ## Usage log
 The table above is a first guess. To check it against reality, Claude appends one line to
@@ -92,10 +99,11 @@ date,project,task,complexity,round,model,effort,tokens,tool_uses,duration_s,outc
 2026-12-09 14:41,my-shop,contact form tests,Z2,2,sonnet,medium,9800,6,52,accepted
 ```
 
-`outcome` is `accepted`, `fixes` (sent back or repaired) or `failed`; `round` counts the runs of one task (2 and up are
+`outcome` is `accepted`, `touch-up` (most of it accepted, small faults sent back or repaired), `fixes` (a main part redone)
+or `failed`; `tokens` is the size of the agent's context at the end, not its consumption, so it is never added up; `round` counts the runs of one task (2 and up are
 fixes or retries). A workflow gets one line for all its agents, with `workflow` in the task and `mixed` as the model. Only
 the project folder's name is stored, never its path or any file content. Run `/usage-report` (optionally
-`/usage-report 30` for the last 30 days, or `/usage-report my-shop`) to see, per level, the average cost and the fix
+`/usage-report 30` for the last 30 days, or `/usage-report my-shop`) to see, per level, the average context size and time and the fix
 rate, with suggestions such as "Z2 on Sonnet medium needed fixes 40 % of the time: consider Opus medium". You then edit
 the thresholds in `skills/task-routing/SKILL.md` yourself; nothing changes automatically. Delete the CSV to start over.
 
@@ -185,6 +193,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.40.0 — task-routing: Opus high instead of Fable everywhere (decision of 22.12.2026); known faults are fixed before reporting; one sample before the parallel rest; one fixed block ends every brief; no new bans, checks or approval steps without the user's yes; honest log: outcome `touch-up`, `tokens` is the final context size and is never added up, `/usage-report` counts accordingly; repeated rules joined, the agents panel moved to its own file (30.12.2026).
 - 1.39.0 — task-routing: before advising on an expensive or hard-to-undo decision, ask two fresh agents, one looking for flaws and one judging as an outsider without background (decision of 28.12.2026; idea from LLM Council).
 - 1.38.0 — visual-design: after visual work, list the look and style choices that were not in the request, at most five, each with the other option considered (decision of 28.12.2026).
 - 1.37.0 — task-routing: small creative touch-ups of an existing piece (one sentence, a label, a shade) are done in the main conversation; names, titles, thumbnails, openings, punchlines and anything new still go to an Opus agent (decision of 24.12.2026).
@@ -240,12 +249,12 @@ claude plugin install kawkas-flock@kawkas-rules
 ### Po polsku, w skrócie
 Wtyczka z zasadami pracy Claude Code: dzielenie pracy na zadania i dobór modelu do ich złożoności (model i wysiłek
 dokładnie według tabeli; każda praca twórcza — nazwy, logo, banery, styl, scenariusze, ocena co jest „chwytliwe” — to Z3, agent na Opusie, z wyjątkiem drobnej poprawki czegoś, co już istnieje (Z0, bez agenta), ale wpisanie
-dokładnie podanego słowa lub wartości to Z0, bez agenta; Fable tylko tam, gdzie się opłaca: fundamenty nowych dużych
-modułów, zadania Z5 i decyzje wysokiego ryzyka). Przed podziałem większej pracy Claude sprawdza limity; poziomu zadania
+dokładnie podanego słowa lub wartości to Z0, bez agenta; Opus z wysiłkiem high tylko tam, gdzie się opłaca: duże nowe systemy,
+fundamenty nowych dużych modułów, błędy o nieznanej przyczynie, zadania Z5 i decyzje wysokiego ryzyka). Agent naprawia znane sobie wady, zanim odda pracę, a przy kilku podobnych częściach najpierw powstaje jedna wzorcowa. Nowe zakazy, kontrole i kroki zgody tylko za zgodą użytkownika. Przed podziałem większej pracy Claude sprawdza limity; poziomu zadania
 nigdy nie obniża z powodu ich zużycia, tylko pyta przed większymi zadaniami. Workflow (wielu agentów naraz) tylko na
 prośbę albo gdy ten tryb jest włączony przez użytkownika. Pozostałe zasady: prosty język, pytanie przed wydawaniem pieniędzy i pobieraniem, fakty ze źródłami. Komenda `/task-plan` pokazuje plan zadań przed
 startem, a `/limits` jednym zdaniem pokazuje zużycie limitów i poziom (zielony/czerwony). Po każdym agencie
-Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, tokeny, czas, czy
+Claude dopisuje jedną linijkę do dziennika `~/.claude/kawkas-rules/usage-log.csv` (ocena Z, model, wielkość rozmowy agenta na końcu, czas, czy
 trzeba było poprawiać); `/usage-report` podsumowuje go i podpowiada, które progi przesunąć. Osiem testów
 automatycznych (pełna komenda w sekcji Tests) sprawdza, czy zasady włączają się wtedy, kiedy powinny.
 Oszczędzanie tokenów: po zakończonej partii pracy, gdy rozmowa zajmuje ponad 70 % pamięci, Claude proponuje nową sesję, strony sprawdza najpierw
