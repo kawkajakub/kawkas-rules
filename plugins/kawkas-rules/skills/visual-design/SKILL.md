@@ -25,6 +25,7 @@ The user installed design skills on purpose and expects them to be used every ti
   | Reviewing a finished look | `ui-design-review:ui-review`, then `ui-design-review:ui-polish` for the fixes the user picks |
   | Checking the code of a finished web page against a list (forms, keyboard, focus, speed, images, motion) | `web-design-guidelines` |
   | SEO of a public website (titles, addresses, language versions, sitemap, structured data) | `claude-seo:seo` |
+  | GEO/AEO: being quoted in AI answers (AI Overviews, ChatGPT, Perplexity) | `claude-seo:seo-geo` |
   | Accessibility of a public page | `design:accessibility-review` |
   | Wording of buttons and messages | `design:ux-copy` |
 
