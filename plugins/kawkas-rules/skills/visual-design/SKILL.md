@@ -1,6 +1,6 @@
 ---
 name: visual-design
-description: Kawka's Rules - visual design. The user's standing rule for any work on how something looks or moves (a page, screen, card, dashboard, landing page, login, colours, spacing, animation, "make it nicer / more readable"), in every project. Load it BEFORE designing or changing any look. It says to use the installed design skills, to read the project's saved design notes, and to write down what the user's references taught us.
+description: Kawka's Rules - visual design. The user's standing rule for any work on how something looks or moves (a page, screen, card, dashboard, landing page, login, colours, spacing, animation, "make it nicer / more readable") and for the SEO of a public website, in every project. Load it BEFORE designing or changing any look. It says to use the installed design skills, to read the project's saved design notes, and to write down what the user's references taught us.
 ---
 
 # Visual design: use the installed design skills and remember the references
@@ -11,7 +11,7 @@ The user installed design skills on purpose and expects them to be used every ti
 - Read the project's own design notes first (e.g. `docs/wyglad-i-ruch.md`, a design system, earlier decisions). What the
   user already decided, and the product's brand, win over any skill.
 - Load the skill(s) for the job from this table, at most two per job, and only those on this session's list
-  (decision of 19.12.2026):
+  (decision of 19.12.2026; one exception is described below the table):
 
   | Job | Skill to load |
   |---|---|
@@ -23,6 +23,8 @@ The user installed design skills on purpose and expects them to be used every ti
   | Promo image for a company | `obrazy-promocyjne-ai:obrazy-promocyjne-ai` |
   | Thumbnail, channel banner, icon | no skill fits: follow the project's notes, then check it small (about 200 px wide) |
   | Reviewing a finished look | `ui-design-review:ui-review`, then `ui-design-review:ui-polish` for the fixes the user picks |
+  | Checking the code of a finished web page against a list (forms, keyboard, focus, speed, images, motion) | `web-design-guidelines` |
+  | SEO of a public website (titles, addresses, language versions, sitemap, structured data) | `claude-seo:seo` |
   | Accessibility of a public page | `design:accessibility-review` |
   | Wording of buttons and messages | `design:ux-copy` |
 
@@ -30,6 +32,13 @@ The user installed design skills on purpose and expects them to be used every ti
 - Impeccable: the user wants it used whenever it helps, without being asked; choose it yourself for web pages. Its
   automatic checks stay on for web projects. In a project that is not a website (films, scripts) and where they get in
   the way, switch them off for that project only (`impeccable hooks off`), and tell the user.
+- `web-design-guidelines` has typography rules for English (Title Case, `&` instead of "and"): skip them in Polish and other
+  languages.
+- When one of these three is not on the session's list (often in cloud sessions), read its instructions from the source and
+  follow them: [impeccable](https://github.com/pbakaus/impeccable),
+  [web-design-guidelines](https://github.com/vercel-labs/agent-skills),
+  [claude-seo](https://github.com/AgriciDaniel/claude-seo). Reading only: installing them, or running a program they
+  download, follows `ask-before-spending`.
 - When a skill disagrees with this file or the project's notes, these win. In particular: no new library, paid image
   generation or extra design files (`PRODUCT.md`, `DESIGN.md`) without asking; a pure black `#000` theme stays black.
 - Do not load `design-skills:*` by default: the shorter skills above cover the same ground.

@@ -14,7 +14,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 | `plain-language` | before every message to the user | Replies in the user's language, short and simple, for a non-developer; honest about what was and wasn't checked, with evidence before "done"; offers to save the user's corrections as standing rules. |
 | `ask-before-spending` | before paid generations/APIs, downloads, installs, purchases | Quotes the cost (credits, size, source) and waits for a clear yes; prefers free options. Before installing a plugin, skill, mod or MCP server it runs seven safety checks at the source. |
 | `facts-with-sources` | before writing or checking factual content | Every claim gets a source the user can open (two for the key ones); disputed claims are marked or cut; media licences are recorded. |
-| `visual-design` | before designing or changing how anything looks or moves | Picks the installed design skill for the job from a table, reads the project's design notes, keeps motion purposeful, writes down what the user's references taught us, and lists the look and style choices the user did not make. |
+| `visual-design` | before designing or changing how anything looks or moves, and for the SEO of a public website | Picks the installed design skill for the job from a table, reads the project's design notes, keeps motion purposeful, writes down what the user's references taught us, and lists the look and style choices the user did not make. |
 | `natural-writing` | before handing over an English or Polish text to be published or sent | Checks it against a short list of phrases that make a text sound like AI wrote it (separate lists for English and Polish) and rewrites the clusters; never changes facts, quotes or the user's own style. |
 
 | Command | What it does |
@@ -193,6 +193,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.42.0 — visual-design: two skills added to the table, `web-design-guidelines` (checking a finished web page against a list) and `claude-seo:seo` (SEO of a public website, so the rule now loads for SEO too); when these or Impeccable are not installed in a session, their instructions are read from the source, without installing or running anything (decision of 30.12.2026).
 - 1.41.0 — `/handoff`: the note quotes the user's standing instructions, limits and refusals word for word, a one-time yes is not carried over, and numbers, names and paths are copied from files, not from memory (30.12.2026).
 - 1.40.0 — task-routing: Opus high instead of Fable everywhere (decision of 22.12.2026); known faults are fixed before reporting; one sample before the parallel rest; one fixed block ends every brief; no new bans, checks or approval steps without the user's yes; honest log: outcome `touch-up`, `tokens` is the final context size and is never added up, `/usage-report` counts accordingly; repeated rules joined, the agents panel moved to its own file (30.12.2026).
 - 1.39.0 — task-routing: before advising on an expensive or hard-to-undo decision, ask two fresh agents, one looking for flaws and one judging as an outsider without background (decision of 28.12.2026; idea from LLM Council).
