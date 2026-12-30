@@ -22,7 +22,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 | `/task-plan [request]` | Shows how the request splits into tasks, each task's complexity and the model/effort it would get, and the current usage level — without starting any work. |
 | `/limits` | One line: how much of the 5-hour and weekly limits is used, the level task-routing will apply (green / red), when they reset, a forecast of whether the 5-hour limit lasts until its reset, and how full the conversation is. Needs the Claude desktop app (it reads the plan limits). |
 | `/usage-report [days or project]` | Summarises the usage log: per complexity level, the average final context size and time of agent runs and how often they needed fixes (small touch-ups are counted separately), the rows with missing tokens or with a model other than the table's, and 1–3 concrete suggestions for moving the thresholds. Workflows are shown separately. Read-only. |
-| `/handoff [focus]` | Writes a short hand-over note (goal, done, next steps, decisions, open questions, key files, what was not verified) to the project's `docs` folder or `.claude/handoff/`, and gives the exact line to type in a fresh session. Use it instead of compressing a long conversation. Edits nothing else. Idea adapted from [simplybychris/handoff-skill](https://github.com/simplybychris/handoff-skill) (MIT). |
+| `/handoff [focus]` | Writes a short hand-over note (goal, done, next steps, decisions, the user's words still in force, open questions, key files, what was not verified) to the project's `docs` folder or `.claude/handoff/`, and gives the exact line to type in a fresh session. Use it instead of compressing a long conversation. Edits nothing else. Idea adapted from [simplybychris/handoff-skill](https://github.com/simplybychris/handoff-skill) (MIT). |
 
 **Progress band.** When Claude splits a request into two or more tasks, a row appears above the prompt: a pixel-art
 jackdaw that hops and steps left and right while the work is in progress and, when the job is done, pops forward and
@@ -193,6 +193,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.41.0 — `/handoff`: the note quotes the user's standing instructions, limits and refusals word for word, a one-time yes is not carried over, and numbers, names and paths are copied from files, not from memory (30.12.2026).
 - 1.40.0 — task-routing: Opus high instead of Fable everywhere (decision of 22.12.2026); known faults are fixed before reporting; one sample before the parallel rest; one fixed block ends every brief; no new bans, checks or approval steps without the user's yes; honest log: outcome `touch-up`, `tokens` is the final context size and is never added up, `/usage-report` counts accordingly; repeated rules joined, the agents panel moved to its own file (30.12.2026).
 - 1.39.0 — task-routing: before advising on an expensive or hard-to-undo decision, ask two fresh agents, one looking for flaws and one judging as an outsider without background (decision of 28.12.2026; idea from LLM Council).
 - 1.38.0 — visual-design: after visual work, list the look and style choices that were not in the request, at most five, each with the other option considered (decision of 28.12.2026).

@@ -17,9 +17,14 @@ Focus (optional): $ARGUMENTS
    - **Done** - what is finished, with file paths and commit hashes.
    - **Next** - ordered steps; the first one is what to do right away. If a focus was given above, put it first.
    - **Decisions** - what was decided and why (including what was tried and rejected, so nobody repeats it).
+   - **The user's words still in force** - standing instructions, limits and refusals, quoted exactly as the user wrote them, with
+     the date if known. A yes to one action (a push, a purchase, a deletion) is not a standing instruction: write that it was
+     used, or what exactly is still waiting for a yes.
    - **Open questions** - what the user still has to answer.
    - **Key files and commands** - where things are and how to run or check them.
    - **Not verified** - what was assumed, not tested, or could be out of date.
+   Copy numbers, names, versions and paths from the files or command output, not from memory: automatic summaries of long
+   conversations lose such details. If this conversation was already summarized, say so under "Not verified".
    Write only what was really said or done in this conversation; do not guess. Do not put passwords, keys or tokens
    in the note.
 3. Tell the user in one or two plain sentences where the note is, that they can open a new session now, and give the
