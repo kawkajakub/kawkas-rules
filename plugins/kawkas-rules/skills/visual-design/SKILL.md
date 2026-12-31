@@ -17,26 +17,33 @@ The user installed design skills on purpose and expects them to be used every ti
   |---|---|
   | Small web page or one screen | `frontend-design:frontend-design` |
   | Company website or landing page | `frontend-design:frontend-design` + `anti-slop-website-design:anti-slop-website-design` |
-  | Larger website or web app, or lifting a finished page to a high standard | `impeccable:impeccable` (its `audit`, `critique`, `polish` commands) |
+  | Company or product page that should be checked by scripts at five widths | `design-taste-frontend` alone, in place of the two above |
+  | Larger website or web app, or lifting a finished page to a high standard | `impeccable` (its `audit`, `critique`, `polish` commands) |
+  | Names, slogans, headings and ideas left open, or "too generic", "boring" | `antialgorithm` |
+  | Page built from a picture of its design | `image-to-code`; making the picture costs money, so ask first |
   | Dashboard, chart, meter, stat tile | `dataviz` + `frontend-design:frontend-design` |
   | Side panel or bar in Claude Code | `plugin-authoring` + `dataviz` |
   | Promo image for a company | `obrazy-promocyjne-ai:obrazy-promocyjne-ai` |
   | Thumbnail, channel banner, icon | no skill fits: follow the project's notes, then check it small (about 200 px wide) |
   | Reviewing a finished look | `ui-design-review:ui-review`, then `ui-design-review:ui-polish` for the fixes the user picks |
   | Checking the code of a finished web page against a list (forms, keyboard, focus, speed, images, motion) | `web-design-guidelines` |
+  | Clicking through and photographing a page in a real browser | `playwright-cli` |
   | SEO of a public website (titles, addresses, language versions, sitemap, structured data) | `claude-seo:seo` |
   | GEO/AEO: being quoted in AI answers (AI Overviews, ChatGPT, Perplexity) | `claude-seo:seo-geo` |
   | Accessibility of a public page | `design:accessibility-review` |
   | Wording of buttons and messages | `design:ux-copy` |
 
 - Building and reviewing are separate jobs: load a review skill only once there is a rendered result.
-- Impeccable: the user wants it used whenever it helps, without being asked; choose it yourself for web pages. Its
-  automatic checks stay on for web projects. In a project that is not a website (films, scripts) and where they get in
-  the way, switch them off for that project only (`impeccable hooks off`), and tell the user.
+- Impeccable: the user wants it used whenever it helps, without being asked; choose it yourself for web pages. It is
+  installed without its automatic checks (decision of 31.12.2026): run `audit` or `polish` yourself on the finished page
+  and do not switch the automatic checks on without asking.
+- `design-taste-frontend` has house rules of its own (one section per screen, nothing moves with the scroll, no captions,
+  stand-in photographs). On a page the user has already approved, use it only to find faults and drop every finding that
+  goes against the user's decisions.
 - `web-design-guidelines` has typography rules for English (Title Case, `&` instead of "and"): skip them in Polish and other
   languages.
-- When one of these three is not on the session's list (often in cloud sessions), read its instructions from the source and
-  follow them: [impeccable](https://github.com/pbakaus/impeccable),
+- When impeccable, `web-design-guidelines` or `claude-seo` is not on the session's list (often in cloud sessions), read its
+  instructions from the source and follow them: [impeccable](https://github.com/pbakaus/impeccable),
   [web-design-guidelines](https://github.com/vercel-labs/agent-skills),
   [claude-seo](https://github.com/AgriciDaniel/claude-seo). Reading only: installing them, or running a program they
   download, follows `ask-before-spending`.
