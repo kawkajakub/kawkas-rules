@@ -18,7 +18,7 @@ The user installed design skills on purpose and expects them to be used every ti
   | Small web page or one screen | `frontend-design:frontend-design` |
   | Company website or landing page | `frontend-design:frontend-design` + `anti-slop-website-design:anti-slop-website-design` |
   | Company or product page that should be checked by scripts at five widths | `design-taste-frontend` alone, in place of the two above |
-  | Larger website or web app, or lifting a finished page to a high standard | `impeccable` (its `audit`, `critique`, `polish` commands) |
+  | Larger website or web app, or lifting a finished page to a high standard | `impeccable:impeccable` or `impeccable` (its `audit`, `critique`, `polish` commands) |
   | Names, slogans, headings and ideas left open, or "too generic", "boring" | `antialgorithm` |
   | Page built from a picture of its design | `image-to-code`; making the picture costs money, so ask first |
   | Dashboard, chart, meter, stat tile | `dataviz` + `frontend-design:frontend-design` |
@@ -34,9 +34,11 @@ The user installed design skills on purpose and expects them to be used every ti
   | Wording of buttons and messages | `design:ux-copy` |
 
 - Building and reviewing are separate jobs: load a review skill only once there is a rendered result.
-- Impeccable: the user wants it used whenever it helps, without being asked; choose it yourself for web pages. It is
-  installed without its automatic checks (decision of 31.12.2026): run `audit` or `polish` yourself on the finished page
-  and do not switch the automatic checks on without asking.
+- Impeccable: the user wants it used whenever it helps, without being asked; choose it yourself for web pages. Its
+  automatic checks come only with the plugin (`impeccable:impeccable`), where they are on unless the project's
+  `.impeccable/config.json` says `"enabled": false`; the skill alone (`impeccable`) has none. Where they are off or missing, run
+  `audit` or `polish` yourself on the finished page and do not switch them on without asking. In a project that is not a website
+  (films, scripts) and where they get in the way, switch them off for that project only (`impeccable hooks off`), and tell the user.
 - `design-taste-frontend` has house rules of its own (one section per screen, nothing moves with the scroll, no captions,
   stand-in photographs). On a page the user has already approved, use it only to find faults and drop every finding that
   goes against the user's decisions.

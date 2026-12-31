@@ -193,6 +193,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.43.1 — visual-design: the note on Impeccable now says when its automatic checks exist (plugin: yes, skill alone: no) and what to do in each case (31.12.2026).
 - 1.43.0 — visual-design: `antialgorithm`, `design-taste-frontend`, `image-to-code` and `playwright-cli` added to the skill table; Impeccable is used without its automatic checks (decisions of 31.12.2026). Also: two skills added to the table, `web-design-guidelines` (checking a finished web page against a list) and `claude-seo` (`seo` for a public website, `seo-geo` for AI answers, so the rule now loads for SEO too); when these or Impeccable are not installed in a session, their instructions are read from the source, without installing or running anything (decision of 30.12.2026).
 - 1.42.0 — task-routing: fresh listeners, viewers and blind comparisons run as Explore, which starts without CLAUDE.md and the memory index; after a failed attempt the cause comes first, then a higher level; trial of 10 tasks: clear-spec code with tests on Sonnet medium (31.12.2026).
 - 1.41.0 — `/handoff`: the note quotes the user's standing instructions, limits and refusals word for word, a one-time yes is not carried over, and numbers, names and paths are copied from files, not from memory (30.12.2026).
