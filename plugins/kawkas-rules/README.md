@@ -47,7 +47,7 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    | Z0 trivial | change one value in a file already open in the conversation, put in a word the user gave | Claude itself | — |
    | Z1 mechanical | renames, conversions, run the tests and report | agent | Haiku low (Sonnet low if code must be read) |
    | Z2 simple | gather facts on the web, a small script, a checklist review | agent | Sonnet medium |
-   | Z3 medium | a feature across a few files with a clear spec, a refactor, every creative task except a small touch-up | agent | Opus medium |
+   | Z3 medium | a feature that needs design choices or has no tests, a refactor, every creative task except a small touch-up | agent | Opus medium |
    | Z4 hard | a large new system, the foundations of a large module, a high-risk decision, a bug with an unknown cause | agent | Opus high |
    | Z5 hardest | a task Opus high already failed once | a new agent | Opus high |
 
@@ -59,11 +59,11 @@ never stays empty while agents work. The desktop app draws it as a graphic, the 
    what is catchy) is Z3 — an Opus medium agent, never a cheaper model. The one exception: a small touch-up of an existing piece (one
    sentence, a label, a shade) is done in the main conversation; names, titles, thumbnails, openings and punchlines still go to the agent. Putting in the exact wording or value the user gave is not creative: that is Z0 (Z1 when it is a rename across many files).
 
-   **Agents** are started as the built-in general-purpose type (Explore for read-only searching), always with the
+   **Agents** are started as the built-in general-purpose type (Explore for read-only searching and for fresh listeners and viewers), always with the
    model and effort from the table; agent types from other plugins are not used. A workflow (many agents at once) runs
    only when the user asks for it or has switched that mode on, and its agents follow the same table.
 
-   A fix in code that an agent built goes back to **that agent** (it already knows the code). A task that proves harder
+   A fix in code that an agent built goes back to **that agent** (it already knows the code). After a failure the cause comes first: an unclear brief or a broken tool is fixed and retried at the same level. A task that proves harder
    than rated moves up **one** level. An agent that failed is not resumed: a new one gets its findings. Z4 and Z5 use the
    same model and effort, so from Z4 to Z5 the change is that fresh agent, not a stronger model. Never `max`/`xhigh`
    unless asked; skills that name a model for a step win.
@@ -193,6 +193,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.42.0 — task-routing: fresh listeners, viewers and blind comparisons run as Explore, which starts without CLAUDE.md and the memory index; after a failed attempt the cause comes first, then a higher level; trial of 10 tasks: clear-spec code with tests on Sonnet medium (31.12.2026).
 - 1.41.0 — `/handoff`: the note quotes the user's standing instructions, limits and refusals word for word, a one-time yes is not carried over, and numbers, names and paths are copied from files, not from memory (30.12.2026).
 - 1.40.0 — task-routing: Opus high instead of Fable everywhere (decision of 22.12.2026); known faults are fixed before reporting; one sample before the parallel rest; one fixed block ends every brief; no new bans, checks or approval steps without the user's yes; honest log: outcome `touch-up`, `tokens` is the final context size and is never added up, `/usage-report` counts accordingly; repeated rules joined, the agents panel moved to its own file (30.12.2026).
 - 1.39.0 — task-routing: before advising on an expensive or hard-to-undo decision, ask two fresh agents, one looking for flaws and one judging as an outsider without background (decision of 28.12.2026; idea from LLM Council).

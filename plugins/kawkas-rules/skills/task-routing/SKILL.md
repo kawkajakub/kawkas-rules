@@ -34,13 +34,14 @@ needed (style, design, review), how many steps and checks.
 |---|---|---|---|
 | Z0 trivial | change one number, a camera value, a line in a file already known from this conversation; put in a word, title or colour the user gave; a small creative touch-up (below) | yourself, no agent | — |
 | Z1 mechanical | renames, file conversion, run tests and report, fetch data with a tool | agent | Haiku `low` (Sonnet `low` when code must be read) |
-| Z2 simple | gather facts on the web, a small script, a one-file change from a clear brief, a checklist review | agent | Sonnet `medium` |
-| Z3 medium | a feature across a few files with a clear spec, an audio mix, a refactor, a review needing judgement, every creative task except a small touch-up | agent | Opus `medium` |
+| Z2 simple | gather facts on the web, a small script, a one-file change from a clear brief, a checklist review; on trial: clear-spec code with tests (below) | agent | Sonnet `medium` |
+| Z3 medium | a feature that needs design choices or has no tests, an audio mix, a refactor, a review needing judgement, every creative task except a small touch-up | agent | Opus `medium` |
 | Z4 hard | building a large new system, foundations and high-risk decisions (below), debugging an unknown cause | agent | Opus `high` |
 | Z5 hardest | a task Opus `high` already failed once; a very intricate algorithm | agent (a NEW one after a failure) | Opus `high` (22.12.2026) |
 
 Also:
-- **How to start an agent:** the Agent tool with `subagent_type` `general-purpose` (`Explore` for read-only searching),
+- **How to start an agent:** the Agent tool with `subagent_type` `general-purpose` (`Explore` for read-only searching and for
+  fresh listeners, viewers and blind comparisons: it starts without CLAUDE.md and the memory index, which describe the work, 31.12.2026),
   `model` and `effort` ALWAYS set from the table (this rule is the instruction that asks for them) and, for a task of
   the plan, its title as reported to the band as `description`. Agents are chosen only by the table: never use agent
   types from other plugins. A new agent can't see the conversation: give a short, concrete brief (exact files, items and
@@ -73,11 +74,12 @@ Also:
   agreement is not proof (same model): check the facts the decision rests on. The user decides. Not for small, easily undone or
   purely factual questions, or a decision the user has already made.
 - A fix in code an existing agent built → resume that agent (SendMessage): it knows the code and won't re-read it.
-- **A failed attempt, or a task harder than rated: ONE level up** on the next attempt, not straight to the top. An agent that
-  FAILED (could not find or fix it) is not resumed: a NEW agent gets its findings in the brief. Z4 and Z5 use the same model and
-  effort, so from Z4 "one level up" means that fresh agent, not a stronger model. Above Z5 there is no level: use another
-  new agent until three attempts in total have failed, then stop by the rule
-  "Three failed fixes, then ask" (section 6).
+- **A failed attempt: first ask why** (31.12.2026). An unclear brief or a broken tool: fix that and retry at the same level. Too
+  hard: a NEW agent ONE level up, with the findings in its brief (from Z4 the model stays the same). After three failed attempts
+  in total, stop ("Three failed fixes, then ask", section 6).
+- **Trial of 10: clear-spec code with tests goes to Sonnet `medium`** (31.12.2026), also across a few files, when the tests can
+  really fail. Not for money, permissions, mail or possible data loss. Start its `task` in the log with `trial-code`. After 10,
+  report to the user: 8 or more accepted first time, propose keeping it; fewer, back to Opus `medium`.
 - Reading one web page → the `web-fetch` agent type when it is on the session's list; otherwise WebFetch yourself.
 - Every creative task is Z3 (an Opus `medium` agent, never Sonnet or Haiku, and not yourself in the main conversation): naming,
   logos, banners, thumbnails, visual style, scripts and jokes, music and sound choices, judging what is catchy, funny or
