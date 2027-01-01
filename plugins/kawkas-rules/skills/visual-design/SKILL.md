@@ -30,8 +30,8 @@ The user installed design skills on purpose and expects them to be used every ti
   | Reviewing a finished look | `ui-design-review:ui-review`, then `ui-design-review:ui-polish` for the fixes the user picks |
   | Checking the code of a finished web page against a list (forms, keyboard, focus, speed, images, motion) | `web-design-guidelines` |
   | Clicking through and photographing a page in a real browser | `playwright-cli` |
-  | SEO of a public website (titles, addresses, language versions, sitemap, structured data) | `claude-seo:seo` |
-  | GEO/AEO: being quoted in AI answers (AI Overviews, ChatGPT, Perplexity) | `claude-seo:seo-geo` |
+  | SEO of a public website (titles, addresses, language versions, sitemap, structured data) | `claude-seo:seo`; when it is not on the list, `seo-audit` |
+  | GEO/AEO: being quoted in AI answers (AI Overviews, ChatGPT, Perplexity) | `claude-seo:seo-geo`; when it is not on the list, `ai-seo` |
   | Accessibility of a public page | `design:accessibility-review` |
   | Wording of buttons and messages | `design:ux-copy` |
 
@@ -48,8 +48,8 @@ The user installed design skills on purpose and expects them to be used every ti
   version without a library.
 - `web-design-guidelines` has typography rules for English (Title Case, `&` instead of "and"): skip them in Polish and other
   languages.
-- When impeccable, `web-design-guidelines` or `claude-seo` is not on the session's list (often in cloud sessions), read its
-  instructions from the source and follow them: [impeccable](https://github.com/pbakaus/impeccable),
+- When impeccable or `web-design-guidelines` is not on the session's list, or neither `claude-seo` nor its stand-in
+  (`seo-audit`, `ai-seo`) is (often in cloud sessions), read its instructions from the source and follow them: [impeccable](https://github.com/pbakaus/impeccable),
   [web-design-guidelines](https://github.com/vercel-labs/agent-skills),
   [claude-seo](https://github.com/AgriciDaniel/claude-seo). Reading only: installing them, or running a program they
   download, follows `ask-before-spending`.

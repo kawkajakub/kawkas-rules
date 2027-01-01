@@ -15,7 +15,7 @@ the usage limits and a usage report on demand. No servers and no network access:
 | `ask-before-spending` | before paid generations/APIs, downloads, installs, purchases | Quotes the cost (credits, size, source) and waits for a clear yes; prefers free options. Before installing a plugin, skill, mod or MCP server it runs seven safety checks at the source. |
 | `facts-with-sources` | before writing or checking factual content | Every claim gets a source the user can open (two for the key ones); disputed claims are marked or cut; media licences are recorded. |
 | `visual-design` | before designing or changing how anything looks or moves, and for the SEO of a public website | Picks the installed design skill for the job from a table, reads the project's design notes, keeps motion purposeful, writes down what the user's references taught us, and lists the look and style choices the user did not make. |
-| `natural-writing` | before handing over an English or Polish text to be published or sent | Checks it against a short list of phrases that make a text sound like AI wrote it (separate lists for English and Polish) and rewrites the clusters; never changes facts, quotes or the user's own style. |
+| `natural-writing` | before handing over an English or Polish text to be published or sent, and before planning an offer or a selling text | Picks the marketing skill for the job from a table. Checks it against a short list of phrases that make a text sound like AI wrote it (separate lists for English and Polish) and rewrites the clusters; never changes facts, quotes or the user's own style. |
 
 | Command | What it does |
 |---|---|
@@ -193,6 +193,7 @@ claude plugin install kawkas-flock@kawkas-rules
 - [x] Third plugin: Kawka's Flock (subagents as a flock of jackdaws)
 
 ## Version history
+- 1.45.0 — natural-writing: a table of marketing skills to load before an offer, positioning, customer research or a selling text (`product-marketing`, `offers`, `customer-research`, `influence-psychology`, Marketing Psychology Kit), with the user's honesty rules above them; visual-design: `seo-audit` and `ai-seo` stand in when `claude-seo` is not installed (decision of 1.01.2027).
 - 1.44.0 — visual-design: two skills for animations driven by scrolling added to the table, `plynna-animacja-przewijaniem` (stuttering, jumps, grain, blur) and `scroll-scrubbed-visual-sequence` by Meng To (building one from scratch) (decision of 1.01.2027).
 - 1.43.1 — visual-design: the note on Impeccable now says when its automatic checks exist (plugin: yes, skill alone: no) and what to do in each case (31.12.2026).
 - 1.43.0 — visual-design: `antialgorithm`, `design-taste-frontend`, `image-to-code` and `playwright-cli` added to the skill table; Impeccable is used without its automatic checks (decisions of 31.12.2026). Also: two skills added to the table, `web-design-guidelines` (checking a finished web page against a list) and `claude-seo` (`seo` for a public website, `seo-geo` for AI answers, so the rule now loads for SEO too); when these or Impeccable are not installed in a session, their instructions are read from the source, without installing or running anything (decision of 30.12.2026).
