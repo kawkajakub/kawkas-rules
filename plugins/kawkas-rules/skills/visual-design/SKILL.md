@@ -21,6 +21,8 @@ The user installed design skills on purpose and expects them to be used every ti
   | Larger website or web app, or lifting a finished page to a high standard | `impeccable:impeccable` or `impeccable` (its `audit`, `critique`, `polish` commands) |
   | Names, slogans, headings and ideas left open, or "too generic", "boring" | `antialgorithm` |
   | Page built from a picture of its design | `image-to-code`; making the picture costs money, so ask first |
+  | Animation or film driven by scrolling: building one from scratch | `scroll-scrubbed-visual-sequence` + `plynna-animacja-przewijaniem` |
+  | Animation or film driven by scrolling that stutters, jumps, or looks grainy or blurred | `plynna-animacja-przewijaniem` (measure first, then fix) |
   | Dashboard, chart, meter, stat tile | `dataviz` + `frontend-design:frontend-design` |
   | Side panel or bar in Claude Code | `plugin-authoring` + `dataviz` |
   | Promo image for a company | `obrazy-promocyjne-ai:obrazy-promocyjne-ai` |
@@ -42,6 +44,8 @@ The user installed design skills on purpose and expects them to be used every ti
 - `design-taste-frontend` has house rules of its own (one section per screen, nothing moves with the scroll, no captions,
   stand-in photographs). On a page the user has already approved, use it only to find faults and drop every finding that
   goes against the user's decisions.
+- `scroll-scrubbed-visual-sequence` offers GSAP for pinning: use it only where the project already has it, otherwise write the
+  version without a library.
 - `web-design-guidelines` has typography rules for English (Title Case, `&` instead of "and"): skip them in Polish and other
   languages.
 - When impeccable, `web-design-guidelines` or `claude-seo` is not on the session's list (often in cloud sessions), read its
